@@ -1,0 +1,24 @@
+{
+  "name": "frontend-design",
+  "version": "1.0.0",
+  "description": "Frontend design plugin for XOVR Athlete Collective, providing UI components, styling, and presentation templates for course content.",
+  "author": {
+    "name": "XOVR Athlete Collective",
+    "url": "https://github.com/rharris0815/xovr-athlete-collective"
+  },
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "design",
+    "ui",
+    "presentations",
+    "xovr"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rharris0815/xovr-athlete-collective"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
