@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOVR Athlete Collective — Design System v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   XOVR Athlete Collective — Design System
+   Version 2.0 | Print-optimized (8.5" × 11" landscape)
+   ══════════════════════════════════════════════════════════════ */
+
+@page { size: letter landscape; margin: 0; }
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --color-bg-canvas:    #000000;
+  --color-bg-primary:   #0A0A0A;
+  --color-bg-secondary: #111111;
+  --color-bg-elevated:  #1A1A1A;
+  --color-bg-surface:        rgba(255,255,255,0.04);
+  --color-bg-surface-md:     rgba(255,255,255,0.06);
+  --color-bg-surface-lg:     rgba(255,255,255,0.10);
+  --color-text-primary:   #FFFFFF;
+  --color-text-secondary: #CCCCCC;
+  --color-text-tertiary:  #888888;
+  --color-text-muted:     #555555;
+  --color-text-faint:     #444444;
+  --color-volt:   #D7FF2F;
+  --color-purple: #7B61FF;
+  --color-white:  #F5F5F5;
+  --color-blue:   #00D4FF;
+  --color-gray:   #2A2A2A;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger:  #EF4444;
+  --color-info:    #3B82F6;
+  --font-display: 'Bebas Neue','Impact','Arial Black',sans-serif;
+  --font-body:    'Inter','Helvetica Neue',Arial,sans-serif;
+  --text-hero:       3.6rem;
+  --text-display:    2.8rem;
+  --text-title:      2.4rem;
+  --text-heading:    1.6rem;
+  --text-subheading: 1.15rem;
+  --text-body-lg:    0.9rem;
+  --text-body:       0.85rem;
+  --text-body-sm:    0.75rem;
+  --text-caption:    0.65rem;
+  --text-label:      0.6rem;
+  --text-micro:      0.55rem;
+  --weight-light:300; --weight-regular:400; --weight-medium:500;
+  --weight-semibold:600; --weight-bold:700; --weight-extrabold:800; --weight-black:900;
+  --leading-tight:1.05; --leading-snug:1.2; --leading-normal:1.5; --leading-relaxed:1.7;
+  --tracking-tight:-0.02em; --tracking-normal:0em; --tracking-wide:0.05em;
+  --tracking-wider:0.1em; --tracking-widest:0.2em;
+  --space-1:0.05in; --space-2:0.10in; --space-3:0.15in; --space-4:0.20in;
+  --space-5:0.25in; --space-6:0.30in; --space-7:0.40in; --space-8:0.50in;
+  --space-10:0.65in; --space-12:0.75in; --space-14:0.85in; --space-16:1.00in; --space-20:1.20in;
+  --radius-none:0; --radius-sm:2px; --radius-md:4px; --radius-lg:8px; --radius-xl:12px; --radius-full:999px;
+  --border-subtle:  1px solid rgba(255,255,255,0.06);
+  --border-default: 1px solid rgba(255,255,255,0.10);
+  --border-strong:  1px solid rgba(255,255,255,0.20);
+  --border-volt:    3px solid #D7FF2F;
+  --border-purple:  3px solid #7B61FF;
+  --border-divider: 1px solid rgba(255,255,255,0.08);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.5);
+  --shadow-glow-volt:0 0 24px rgba(215,255,47,0.15);
+  --shadow-glow-purple:0 0 24px rgba(123,97,255,0.15);
+  --content-max:9.5in; --content-pad-x:0.85in; --content-pad-y:0.75in;
+  --section-gap:0.40in; --column-gap:0.35in;
+  --slide-w:11in; --slide-h:8.5in;
+}
+
+body { font-family:var(--font-body); background:var(--color-bg-canvas); color:var(--color-text-primary); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+.slide { width:var(--slide-w); height:var(--slide-h); position:relative; overflow:hidden; page-break-after:always; page-break-inside:avoid; display:flex; flex-direction:column; }
+.slide:last-child { page-break-after:auto; }
+.slide--dark   { background:var(--color-bg-primary); }
+.slide--accent { background:var(--color-bg-secondary); }
+.slide--image  { background:var(--color-bg-canvas); }
+.slide--split  { flex-direction:row; }
+.slide--volt   { background:var(--color-volt); color:#000; }
+.slide--volt .slide__eyebrow,.slide--volt .slide__brand,.slide--volt .slide__page { color:rgba(0,0,0,0.45); }
+.slide--volt .slide__title,.slide--volt .slide__subtitle,.slide--volt .slide__body { color:#000; }
+.slide--purple { background:var(--color-purple); color:#fff; }
+
+.slide__content { flex:1; padding:var(--content-pad-y) var(--content-pad-x); display:flex; flex-direction:column; justify-content:center; }
+.slide__content--top    { justify-content:flex-start;  padding-top:var(--space-16); }
+.slide__content--bottom { justify-content:flex-end;    padding-bottom:var(--space-16); }
+.slide__content--spread { justify-content:space-between; }
+.slide__content--center { align-items:center; text-align:center; }
+
+.slide--split .slide__left,.slide--split .slide__right { width:50%; padding:var(--content-pad-y); display:flex; flex-direction:column; justify-content:center; }
+.slide--split .slide__left--40  { width:40%; } .slide--split .slide__right--60 { width:60%; }
+.slide--split .slide__left--60  { width:60%; } .slide--split .slide__right--40 { width:40%; }
+
+.grid-2 { display:grid; grid-template-columns:1fr 1fr;     gap:var(--column-gap); margin-top:var(--space-6); }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-6);    margin-top:var(--space-6); }
+.grid-4 { display:grid; grid-template-columns:1fr 1fr;     gap:var(--space-6);    margin-top:var(--space-6); }
+.grid-5 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-5);    margin-top:var(--space-6); }
+
+.divider { width:100%; height:1px; background:var(--border-divider); border:none; margin:var(--space-5) 0; }
+.divider--volt   { background:var(--color-volt);   height:2px; }
+.divider--purple { background:var(--color-purple); height:2px; }
+.divider--strong { background:rgba(255,255,255,0.15); }
+
+.accent-line { width:var(--space-8); height:3px; background:var(--color-text-primary); margin-bottom:var(--space-5); }
+.accent-line--long   { width:var(--space-20); }
+.accent-line--volt   { background:var(--color-volt); }
+.accent-line--purple { background:var(--color-purple); }
+
+.slide__page  { position:absolute; bottom:var(--space-7); right:var(--content-pad-x); font-size:var(--text-label); font-weight:var(--weight-semibold); color:var(--color-text-muted); letter-spacing:var(--tracking-wide); }
+.slide__brand { position:absolute; bottom:var(--space-7); left:var(--content-pad-x);  font-size:var(--text-micro); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--color-text-faint); }
+
+.slide__eyebrow { font-size:var(--text-caption); font-weight:var(--weight-bold); letter-spacing:var(--tracking-widest); text-transform:uppercase; color:var(--color-text-tertiary); margin-bottom:var(--space-6); }
+.slide__title   { font-family:var(--font-display); font-size:var(--text-title); font-weight:var(--weight-black); line-height:var(--leading-snug); text-transform:uppercase; letter-spacing:var(--tracking-tight); margin-bottom:var(--space-5); }
+.slide__title--hero    { font-size:var(--text-hero);    line-height:var(--leading-tight); }
+.slide__title--section { font-size:var(--text-display); }
+.slide__title--volt    { color:var(--color-volt); }
+.slide__title--purple  { color:var(--color-purple); }
+.slide__subtitle { font-size:var(--text-subheading); font-weight:var(--weight-regular); line-height:var(--leading-normal); color:var(--color-text-secondary); max-width:7in; margin-bottom:var(--space-5); }
+.slide__body     { font-size:var(--text-body); font-weight:var(--weight-regular); line-height:var(--leading-relaxed); color:var(--color-text-secondary); max-width:7.5in; }
+.slide__body p   { margin-bottom:var(--space-3); }
+.slide__quote    { font-size:1.3rem; font-style:italic; font-weight:var(--weight-light); line-height:var(--leading-relaxed); color:#DDD; border-left:3px solid var(--color-text-primary); padding-left:var(--space-6); max-width:7in; }
+
+.type-hero    { font-family:var(--font-display); font-size:var(--text-hero);    font-weight:900; line-height:var(--leading-tight); text-transform:uppercase; letter-spacing:var(--tracking-tight); }
+.type-display { font-family:var(--font-display); font-size:var(--text-display); font-weight:900; line-height:var(--leading-tight); text-transform:uppercase; letter-spacing:var(--tracking-tight); }
+
+.pull-quote { font-family:var(--font-display); font-size:1.4rem; font-weight:900; line-height:var(--leading-snug); text-transform:uppercase; letter-spacing:var(--tracking-tight); border-left:4px solid var(--color-text-primary); padding-left:var(--space-6); margin:var(--space-5) 0; }
+.pull-quote--volt   { border-left-color:var(--color-volt);   color:var(--color-volt); }
+.pull-quote--purple { border-left-color:var(--color-purple); color:var(--color-purple); }
+
+.text-highlight         { background:var(--color-text-primary); color:#000; padding:0 0.05in; border-radius:var(--radius-sm); }
+.text-highlight--volt   { background:var(--color-volt);   color:#000; padding:0 0.05in; border-radius:var(--radius-sm); }
+.text-highlight--purple { background:var(--color-purple); color:#fff; padding:0 0.05in; border-radius:var(--radius-sm); }
+.text-volt   { color:var(--color-volt); }
+.text-purple { color:var(--color-purple); }
+.text-muted  { color:var(--color-text-tertiary); }
+
+.callout { display:flex; gap:var(--space-4); padding:var(--space-5) var(--space-6); border-radius:var(--radius-md); border-left:3px solid; margin:var(--space-4) 0; }
+.callout__title { font-size:var(--text-caption); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wider); text-transform:uppercase; margin-bottom:var(--space-1); }
+.callout__body  { font-size:var(--text-body); line-height:var(--leading-normal); color:var(--color-text-secondary); }
+.callout--note    { background:rgba(123,97,255,0.08); border-left-color:var(--color-purple); }
+.callout--note .callout__title    { color:var(--color-purple); }
+.callout--tip     { background:rgba(215,255,47,0.08);  border-left-color:var(--color-volt); }
+.callout--tip .callout__title     { color:var(--color-volt); }
+.callout--warning { background:rgba(239,68,68,0.08);   border-left-color:var(--color-danger); }
+.callout--warning .callout__title { color:var(--color-danger); }
+
+.outcome-box         { background:var(--color-bg-surface-md); border:var(--border-default); padding:var(--space-5) var(--space-6); margin-top:var(--space-5); border-radius:var(--radius-sm); }
+.outcome-box__label  { font-size:var(--text-micro); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--color-text-muted); margin-bottom:var(--space-1); }
+.outcome-box__text   { font-size:var(--text-body); font-weight:var(--weight-medium); color:#DDD; line-height:var(--leading-normal); }
+
+.toc-list { list-style:none; padding:0; }
+.toc-list li { font-size:var(--text-body); color:var(--color-text-tertiary); padding:0.07in 0; display:flex; justify-content:space-between; border-bottom:var(--border-subtle); }
+.toc-list li span:last-child { color:var(--color-text-muted); }
+.toc-list li.toc-section { font-size:var(--text-body-sm); font-weight:var(--weight-bold); color:var(--color-text-primary); text-transform:uppercase; letter-spacing:var(--tracking-wide); padding-top:var(--space-3); border-bottom:var(--border-default); }
+
+.bullet-list { list-style:none; padding:0; }
+.bullet-list li { font-size:var(--text-body); line-height:var(--leading-normal); color:var(--color-text-secondary); padding:0.08in 0; padding-left:var(--space-5); position:relative; }
+.bullet-list li::before { content:''; position:absolute; left:0; top:0.18in; width:6px; height:6px; background:var(--color-text-primary); }
+.bullet-list--volt   li::before { background:var(--color-volt); }
+.bullet-list--purple li::before { background:var(--color-purple); }
+
+.deliverables { list-style:none; padding:0; margin-top:var(--space-3); }
+.deliverables li { font-size:var(--text-body-sm); color:#AAA; padding:0.06in 0; padding-left:var(--space-4); position:relative; }
+.deliverables li::before { content:'\2713'; position:absolute; left:0; color:var(--color-text-primary); font-weight:var(--weight-bold); }
+
+.card { background:var(--color-bg-surface); border:var(--border-subtle); border-radius:var(--radius-md); padding:var(--space-6); }
+.card__number { font-size:var(--text-label); font-weight:var(--weight-extrabold); color:var(--color-text-muted); letter-spacing:var(--tracking-wider); margin-bottom:var(--space-2); }
+.card__title  { font-size:var(--text-body-sm); font-weight:var(--weight-bold); text-transform:uppercase; letter-spacing:var(--tracking-wide); margin-bottom:var(--space-2); color:var(--color-text-primary); }
+.card__body   { font-size:0.70rem; line-height:var(--leading-relaxed); color:var(--color-text-tertiary); }
+
+.content-card { background:var(--color-bg-surface-md); border:var(--border-default); border-radius:var(--radius-md); padding:var(--space-6); }
+.content-card--volt   { border-top:3px solid var(--color-volt); }
+.content-card--purple { border-top:3px solid var(--color-purple); }
+
+.module-card { background:rgba(255,255,255,0.03); border-left:var(--border-volt); padding:var(--space-4) var(--space-6); }
+.module-card--purple { border-left-color:var(--color-purple); }
+.module-card--white  { border-left-color:var(--color-text-primary); }
+.module-card__label { font-size:var(--text-micro); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--color-text-faint); margin-bottom:var(--space-1); }
+.module-card__title { font-size:var(--text-body); font-weight:var(--weight-bold); text-transform:uppercase; color:var(--color-text-primary); }
+.module-card__desc  { font-size:var(--text-caption); color:var(--color-text-tertiary); line-height:var(--leading-normal); margin-top:var(--space-1); }
+
+.stat-card { background:var(--color-bg-surface); border:var(--border-subtle); border-radius:var(--radius-md); padding:var(--space-5) var(--space-6); text-align:center; }
+.stat-card--volt   { border-bottom:3px solid var(--color-volt); }
+.stat-card--purple { border-bottom:3px solid var(--color-purple); }
+.stat-card__value  { font-family:var(--font-display); font-size:2rem; font-weight:900; line-height:var(--leading-tight); color:var(--color-text-primary); }
+.stat-card__value--volt   { color:var(--color-volt); }
+.stat-card__value--purple { color:var(--color-purple); }
+.stat-card__label  { font-size:var(--text-micro); font-weight:var(--weight-bold); letter-spacing:var(--tracking-widest); text-transform:uppercase; color:var(--color-text-tertiary); margin-top:var(--space-1); }
+.stat-card__delta  { font-size:var(--text-caption); font-weight:var(--weight-semibold); margin-top:var(--space-1); }
+.stat-card__delta--up   { color:var(--color-success); }
+.stat-card__delta--down { color:var(--color-danger); }
+
+.metric-block { display:flex; flex-direction:column; gap:var(--space-1); }
+.metric-block__value { font-family:var(--font-display); font-size:2.4rem; font-weight:900; line-height:var(--leading-tight); color:var(--color-text-primary); }
+.metric-block__value--volt   { color:var(--color-volt); }
+.metric-block__value--purple { color:var(--color-purple); }
+.metric-block__label    { font-size:var(--text-caption); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--color-text-tertiary); }
+.metric-block__sublabel { font-size:var(--text-micro); color:var(--color-text-muted); line-height:var(--leading-normal); }
+
+.pillar-badge { display:inline-block; font-size:var(--text-micro); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--color-text-primary); background:var(--color-bg-surface-lg); padding:0.06in 0.15in; border-radius:var(--radius-sm); margin-bottom:var(--space-4); }
+
+.badge { display:inline-flex; align-items:center; font-size:var(--text-micro); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wider); text-transform:uppercase; padding:0.04in 0.12in; border-radius:var(--radius-full); line-height:1; }
+.badge--default { background:var(--color-bg-surface-lg); color:var(--color-text-secondary); }
+.badge--volt    { background:var(--color-volt);   color:#000; }
+.badge--purple  { background:var(--color-purple); color:#fff; }
+.badge--success { background:rgba(34,197,94,0.15);  border:1px solid rgba(34,197,94,0.25);  color:var(--color-success); }
+.badge--warning { background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.25); color:var(--color-warning); }
+.badge--danger  { background:rgba(239,68,68,0.15);  border:1px solid rgba(239,68,68,0.25);  color:var(--color-danger); }
+
+.table { width:100%; border-collapse:collapse; margin-top:var(--space-4); }
+.table th { font-size:var(--text-label); font-weight:var(--weight-bold); text-transform:uppercase; letter-spacing:var(--tracking-wider); color:var(--color-text-muted); padding:0.12in 0.20in; text-align:left; border-bottom:1px solid #333; }
+.table td { font-size:var(--text-body-sm); padding:0.12in 0.20in; color:var(--color-text-secondary); border-bottom:var(--border-subtle); }
+.table .table__highlight { color:var(--color-text-primary); font-weight:var(--weight-semibold); }
+.table--dense th { padding:0.07in 0.15in; font-size:0.55rem; }
+.table--dense td { padding:0.07in 0.15in; font-size:var(--text-label); }
+
+.compare-table { width:100%; border-collapse:collapse; margin-top:var(--space-4); }
+.compare-table th { font-size:var(--text-label); font-weight:var(--weight-bold); text-transform:uppercase; letter-spacing:var(--tracking-wider); color:var(--color-text-muted); padding:0.12in 0.20in; text-align:left; border-bottom:1px solid #333; }
+.compare-table td { font-size:var(--text-body-sm); padding:0.12in 0.20in; color:var(--color-text-secondary); border-bottom:var(--border-subtle); }
+.compare-table .highlight { color:var(--color-text-primary); font-weight:var(--weight-semibold); }
+
+.media { position:relative; overflow:hidden; border-radius:var(--radius-md); }
+.media img { width:100%; height:100%; object-fit:cover; display:block; }
+.media--16-9    { aspect-ratio:16/9; }
+.media--4-3     { aspect-ratio:4/3; }
+.media--square  { aspect-ratio:1/1; }
+.media--portrait { aspect-ratio:3/4; }
+.media--fill    { height:100%; border-radius:0; }
+.media--flush-right { border-radius:0; margin-right:calc(-1 * var(--content-pad-x)); }
+.media--flush-left  { border-radius:0; margin-left:calc(-1 * var(--content-pad-x)); }
+.media__caption { font-size:var(--text-micro); color:var(--color-text-muted); letter-spacing:var(--tracking-wide); margin-top:var(--space-2); text-align:center; }
+
+.image-placeholder { background:var(--color-bg-elevated); border:1px dashed #333; display:flex; align-items:center; justify-content:center; color:var(--color-text-faint); font-size:var(--text-label); font-weight:var(--weight-semibold); letter-spacing:var(--tracking-wider); text-transform:uppercase; border-radius:var(--radius-md); }
+
+.media-inline { display:flex; gap:var(--column-gap); align-items:flex-start; }
+.media-inline--right { flex-direction:row-reverse; }
+.media-inline__image   { flex:0 0 45%; }
+.media-inline__content { flex:1; display:flex; flex-direction:column; justify-content:center; }
+
+/* ══════════════════════════════════════════════════════════════
+   10. VISUAL LANGUAGE EXTENSIONS
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Light Slide Variant ── */
+.slide--light { background:#FFFFFF; color:#0A0A0A; }
+.slide--light .slide__eyebrow  { color:#666666; }
+.slide--light .slide__title    { color:#0A0A0A; }
+.slide--light .slide__subtitle { color:#333333; }
+.slide--light .slide__body     { color:#444444; }
+.slide--light .slide__brand, .slide--light .slide__page { color:#999999; }
+.slide--light .accent-line     { background:#0A0A0A; }
+.slide--light .divider         { background:rgba(0,0,0,0.12); }
+
+/* Light slide with volt strip at top */
+.slide--light-volt { background:#FFFFFF; color:#0A0A0A; border-top:4px solid var(--color-volt); }
+
+/* ── Grain Texture Overlay ── */
+.grain, .grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+.grain--medium { opacity: 0.07; }
+.grain--strong { opacity: 0.12; }
+
+/* Apply grain to these slide variants by default */
+.slide--dark::after, .slide--accent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+/* Ensure slide content stays above grain */
+.slide--dark > *, .slide--accent > * { position: relative; z-index: 1; }
+
+/* Image placeholder with grain */
+.image-placeholder--grain {
+  background: var(--color-bg-elevated);
+  border: 1px dashed #333;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-faint);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+.image-placeholder--grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* ── Scribble Decorations ── */
+.scribble {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+.scribble--tl { top: 0.3in;  left:  0.3in; }
+.scribble--tr { top: 0.3in;  right: 0.3in; }
+.scribble--bl { bottom: 0.6in; left:  0.3in; }
+.scribble--br { bottom: 0.6in; right: 0.3in; }
+.scribble--center { top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+/* ── Neon Glow Utilities ── */
+.glow-volt   { box-shadow: 0 0 18px rgba(215,255,47,0.35), 0 0 50px rgba(215,255,47,0.15); }
+.glow-purple { box-shadow: 0 0 18px rgba(123,97,255,0.35), 0 0 50px rgba(123,97,255,0.15); }
+
+/* ── Neon Frame (bordered container with glow) ── */
+.frame-volt {
+  border: 1px solid var(--color-volt);
+  box-shadow: 0 0 14px rgba(215,255,47,0.20), inset 0 0 14px rgba(215,255,47,0.04);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+.frame-purple {
+  border: 1px solid var(--color-purple);
+  box-shadow: 0 0 14px rgba(123,97,255,0.20), inset 0 0 14px rgba(123,97,255,0.04);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+/* ── Logo Brand Mark (bottom of slides) ── */
+.slide__brand--logo {
+  position: absolute;
+  bottom: var(--space-7);
+  left: var(--content-pad-x);
+  display: flex;
+  align-items: center;
+  gap: 0.08in;
+  opacity: 0.45;
+}
+.slide__brand--logo svg { width: 0.16in; height: 0.16in; fill: currentColor; }
+.slide__brand--logo span { font-size: var(--text-micro); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wider); text-transform: uppercase; }
+
+/* On light slides, invert logo */
+.slide--light .slide__brand--logo,
+.slide--light-volt .slide__brand--logo { color: #0A0A0A; opacity: 0.35; }
+
+@media print {
+  body { background:var(--color-bg-canvas); }
+  .slide { page-break-after:always; page-break-inside:avoid; }
+  .slide:last-child { page-break-after:auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SVG DEFS: logos, scribble paths, filters ══ -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- XOVR X Mark (icon) -->
+    <symbol id="xovr-mark" viewBox="0 0 280 220">
+      <path d="M0,0 L108,0 L165,110 L108,220 L0,220 L57,110 Z"/>
+      <path d="M280,0 L172,0 L115,110 L172,220 L280,220 L223,110 Z"/>
+    </symbol>
+    <!-- XOVR Wordmark (icon + text approximation) -->
+    <symbol id="xovr-wordmark" viewBox="0 0 520 220">
+      <path d="M0,0 L88,0 L135,110 L88,220 L0,220 L47,110 Z"/>
+      <path d="M210,0 L122,0 L75,110 L122,220 L210,220 L163,110 Z"/>
+      <text x="230" y="175" font-family="'Bebas Neue','Impact',sans-serif" font-size="200" font-weight="900" letter-spacing="-4">OVR</text>
+    </symbol>
+    <!-- Scribble: wavy line (horizontal) -->
+    <symbol id="scribble-wave" viewBox="0 0 200 50" overflow="visible">
+      <path d="M0,25 C15,5 30,45 45,25 C60,5 75,45 90,25 C105,5 120,45 135,25 C150,5 165,45 180,25 C195,5 210,45 220,25"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Scribble: tall loops (vertical stack) -->
+    <symbol id="scribble-loops" viewBox="0 0 80 200" overflow="visible">
+      <path d="M40,10 C70,10 70,60 40,60 C10,60 10,110 40,110 C70,110 70,160 40,160 C10,160 10,200 40,200"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Scribble: crown / zigzag -->
+    <symbol id="scribble-crown" viewBox="0 0 240 80" overflow="visible">
+      <path d="M0,60 C20,10 35,10 55,60 C75,110 90,110 110,60 C130,10 145,10 165,60 C185,110 200,110 220,60 C235,20 245,20 255,40"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Scribble: oval loops -->
+    <symbol id="scribble-oval" viewBox="0 0 300 100" overflow="visible">
+      <path d="M30,50 C30,15 90,15 90,50 C90,85 150,85 150,50 C150,15 210,15 210,50 C210,85 270,85 270,50"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide slide--dark" id="s1">
+  <!-- Scribble decorations -->
+  <svg class="scribble scribble--tr" width="2in" height="1.5in" style="color:rgba(215,255,47,0.25)">
+    <use href="#scribble-crown" width="200" height="80"/>
+  </svg>
+  <svg class="scribble scribble--bl" width="1.2in" height="2in" style="color:rgba(123,97,255,0.2)">
+    <use href="#scribble-loops" width="80" height="200"/>
+  </svg>
+  <svg class="scribble" style="top:0.5in;right:2.5in;color:rgba(255,255,255,0.08)" width="2.5in" height="0.6in">
+    <use href="#scribble-wave" width="200" height="50"/>
+  </svg>
+  <div class="slide__content slide__content--center">
+    <svg style="width:0.6in;height:0.5in;fill:var(--color-volt);margin:0 auto 0.2in;" viewBox="0 0 280 220">
+      <use href="#xovr-mark"/>
+    </svg>
+    <div class="slide__eyebrow">XOVR Athlete Collective</div>
+    <h1 class="slide__title slide__title--hero slide__title--volt">DESIGN<br>SYSTEM</h1>
+    <p class="slide__subtitle" style="max-width:5in;margin:0.2in auto 0;text-align:center;">
+      Visual language, tokens, and components for all XOVR content.
+    </p>
+    <p style="font-size:var(--text-caption);color:var(--color-text-muted);margin-top:0.15in;letter-spacing:var(--tracking-wider);text-transform:uppercase;">Version 2.0 &nbsp;·&nbsp; 2026</p>
+  </div>
+  <div class="slide__brand--logo">
+    <svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+    <span>XOVR Athlete Collective</span>
+  </div>
+</div>
+
+<!-- SLIDE 2: FOUNDATIONS — PRINCIPLES -->
+<div class="slide slide--dark" id="s2">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Foundations</div>
+    <h2 class="slide__title slide__title--purple">DESIGN PRINCIPLES</h2>
+    <div class="grid-2" style="margin-top:0.2in;">
+      <div class="content-card content-card--volt">
+        <div class="card__title">01 — Progression</div>
+        <div class="card__body">Every layout communicates movement: athlete → brand → business. Nothing is static. Use hierarchy, scale, and placement to imply momentum.</div>
+      </div>
+      <div class="content-card content-card--volt">
+        <div class="card__title">02 — Multiplicity</div>
+        <div class="card__body">Athletes are not one-dimensional. Design must hold complexity — sport, culture, business, and identity — without flattening any of it.</div>
+      </div>
+      <div class="content-card content-card--purple">
+        <div class="card__title">03 — Energy</div>
+        <div class="card__body">Even static layouts should feel in motion. Use dominant typography, intentional asymmetry, and accent color sparingly to create tension.</div>
+      </div>
+      <div class="content-card content-card--purple">
+        <div class="card__title">04 — Culture Over Corporate</div>
+        <div class="card__body">Avoid sterile grids and safe layouts. Lean into editorial boldness. The brand should feel like it belongs in a magazine and a boardroom simultaneously.</div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">02</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 3: FOUNDATIONS — VOICE & TONE -->
+<div class="slide slide--accent" id="s3">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Foundations</div>
+    <h2 class="slide__title slide__title--volt">VOICE &amp; TONE</h2>
+    <div class="grid-3" style="margin-top:0.2in;">
+      <div class="module-card module-card--white">
+        <div class="module-card__label">Direct</div>
+        <div class="module-card__title">Say it plain</div>
+        <div class="module-card__desc">No filler, no hedging. Athletes respect straight talk. Lead with the point. Cut everything that doesn't earn its space.</div>
+      </div>
+      <div class="module-card module-card--white">
+        <div class="module-card__label">Confident</div>
+        <div class="module-card__title">Own the room</div>
+        <div class="module-card__desc">Write like the smartest person in the conversation — not the loudest. Authority comes from clarity, not volume.</div>
+      </div>
+      <div class="module-card module-card--white">
+        <div class="module-card__label">Cultural</div>
+        <div class="module-card__title">Speak the language</div>
+        <div class="module-card__desc">XOVR sits at the intersection of sport and culture. Language should feel current, earned, and never forced. Avoid corporate jargon.</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:0.25in;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-volt);margin-bottom:0.08in;">Write this way</p>
+        <ul class="bullet-list bullet-list--volt" style="margin-top:0;">
+          <li>Build the business behind the athlete.</li>
+          <li>Know your value before the room does.</li>
+          <li>Your window of influence is finite. Use it.</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-danger);margin-bottom:0.08in;">Not this way</p>
+        <ul class="bullet-list" style="margin-top:0;">
+          <li style="color:var(--color-text-muted);">Leverage synergistic NIL opportunities.</li>
+          <li style="color:var(--color-text-muted);">Optimize your personal brand ecosystem.</li>
+          <li style="color:var(--color-text-muted);">Facilitate stakeholder alignment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">03</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 4: COLOR TOKENS — BACKGROUNDS & TEXT -->
+<div class="slide slide--dark" id="s4">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Color</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.2in;">BACKGROUNDS &amp; TEXT</h2>
+    <div class="grid-2">
+      <!-- Backgrounds -->
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Background</p>
+        <div style="display:flex;flex-direction:column;gap:0.08in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#000000;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-canvas &nbsp;&nbsp; #000000</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#0A0A0A;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-primary &nbsp;&nbsp;#0A0A0A</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#111111;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-secondary #111111</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#1A1A1A;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-elevated &nbsp;#1A1A1A</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:rgba(255,255,255,0.04);border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-surface &nbsp;&nbsp;rgba(255,255,255,0.04)</span>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Text</p>
+        <div style="display:flex;flex-direction:column;gap:0.08in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#FFFFFF;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#FFFFFF;font-family:monospace;">--color-text-primary &nbsp;&nbsp; #FFFFFF</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#CCCCCC;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#CCCCCC;font-family:monospace;">--color-text-secondary #CCCCCC</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#888888;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#888888;font-family:monospace;">--color-text-tertiary  #888888</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#555555;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#555555;font-family:monospace;">--color-text-muted &nbsp;&nbsp;&nbsp; #555555</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#444444;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#444444;font-family:monospace;">--color-text-faint &nbsp;&nbsp;&nbsp; #444444</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">04</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 5: COLOR TOKENS — ACCENT & SEMANTIC -->
+<div class="slide slide--accent" id="s5">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Color</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.2in;">ACCENT &amp; SEMANTIC</h2>
+    <div class="grid-2">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Accent — one per composition</p>
+        <div style="display:flex;flex-direction:column;gap:0.1in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.9in;height:0.35in;background:#D7FF2F;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <div>
+              <p style="font-size:var(--text-caption);color:var(--color-text-primary);font-family:monospace;">--color-volt &nbsp; #D7FF2F</p>
+              <p style="font-size:var(--text-micro);color:var(--color-text-muted);">Primary accent — energy, CTAs, headlines</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.9in;height:0.35in;background:#7B61FF;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <div>
+              <p style="font-size:var(--text-caption);color:var(--color-text-primary);font-family:monospace;">--color-purple #7B61FF</p>
+              <p style="font-size:var(--text-micro);color:var(--color-text-muted);">Secondary accent — callouts, section markers</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.9in;height:0.35in;background:#00D4FF;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <div>
+              <p style="font-size:var(--text-caption);color:var(--color-text-primary);font-family:monospace;">--color-blue &nbsp; #00D4FF</p>
+              <p style="font-size:var(--text-micro);color:var(--color-text-muted);">Sparingly — tech/innovation contexts only</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout--tip" style="margin-top:0.15in;">
+          <div class="callout__content">
+            <div class="callout__title">Usage Rule</div>
+            <div class="callout__body">Black dominates (70–80%). One accent per composition. Never mix more than two accent colors in one frame.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Semantic — charts &amp; callouts</p>
+        <div style="display:flex;flex-direction:column;gap:0.1in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#22C55E;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-success);font-family:monospace;">--color-success #22C55E</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#F59E0B;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-warning);font-family:monospace;">--color-warning #F59E0B</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#EF4444;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-danger);font-family:monospace;">--color-danger &nbsp;#EF4444</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#3B82F6;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-info);font-family:monospace;">--color-info &nbsp;&nbsp;#3B82F6</span>
+          </div>
+        </div>
+        <div class="callout callout--note" style="margin-top:0.15in;">
+          <div class="callout__content">
+            <div class="callout__title">Usage Rule</div>
+            <div class="callout__body">Semantic colors are reserved for data viz and callout variants only. Do not use as decorative accents.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">05</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 6: TYPOGRAPHY SCALE -->
+<div class="slide slide--dark" id="s6">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Typography</div>
+    <div class="grid-2" style="margin-top:0.1in;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Display — Tusker Grotesk / Bebas Neue</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-hero);font-weight:900;line-height:var(--leading-tight);text-transform:uppercase;letter-spacing:var(--tracking-tight);color:var(--color-volt);">Hero 3.6rem</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-display);font-weight:900;line-height:var(--leading-tight);text-transform:uppercase;letter-spacing:var(--tracking-tight);">Display 2.8rem</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-title);font-weight:900;line-height:var(--leading-snug);text-transform:uppercase;letter-spacing:var(--tracking-tight);">Title 2.4rem</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-heading);font-weight:900;line-height:var(--leading-snug);text-transform:uppercase;letter-spacing:var(--tracking-tight);color:var(--color-text-secondary);">Heading 1.6rem</p>
+        <div style="margin-top:0.15in;padding-top:0.12in;border-top:var(--border-divider);">
+          <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wide);">ALL CAPS · TIGHT TRACKING · USE FOR IMPACT ONLY</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Body — Circular Std / Inter</p>
+        <p style="font-size:var(--text-subheading);font-weight:400;line-height:var(--leading-normal);color:var(--color-text-secondary);margin-bottom:0.1in;">Subheading 1.15rem — Section intros and callout leads. Use sparingly.</p>
+        <p style="font-size:var(--text-body-lg);line-height:var(--leading-relaxed);color:var(--color-text-secondary);margin-bottom:0.08in;">Body Large 0.9rem — For emphasis within body copy or introductory paragraphs.</p>
+        <p style="font-size:var(--text-body);line-height:var(--leading-relaxed);color:var(--color-text-secondary);margin-bottom:0.08in;">Body 0.85rem — Default body copy. This is the workhorse. Generous line-height keeps it readable at print scale.</p>
+        <p style="font-size:var(--text-body-sm);line-height:var(--leading-normal);color:var(--color-text-tertiary);margin-bottom:0.08in;">Body Small 0.75rem — Card body text, secondary descriptions.</p>
+        <p style="font-size:var(--text-caption);line-height:var(--leading-normal);color:var(--color-text-tertiary);margin-bottom:0.06in;">Caption 0.65rem — Labels, eyebrows, callout headers.</p>
+        <p style="font-size:var(--text-label);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);">LABEL 0.6REM — TABLE HEADERS, METADATA</p>
+        <p style="font-size:var(--text-micro);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-faint);margin-top:0.04in;">MICRO 0.55REM — BRAND MARK, LEGAL, FINE PRINT</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">06</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 7: SPACING & SHAPE -->
+<div class="slide slide--accent" id="s7">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Spacing &amp; Shape</div>
+    <div class="grid-2" style="margin-top:0.1in;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Spacing Scale (inches)</p>
+        <div style="display:flex;flex-direction:column;gap:0.06in;">
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.05in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-1 &nbsp; 0.05in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.10in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-2 &nbsp; 0.10in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.20in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-4 &nbsp; 0.20in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.30in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-6 &nbsp; 0.30in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.50in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-8 &nbsp; 0.50in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.75in;height:0.18in;background:var(--color-purple);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-12 &nbsp;0.75in — content pad Y</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.85in;height:0.18in;background:var(--color-purple);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-14 &nbsp;0.85in — content pad X</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:1.00in;height:0.18in;background:var(--color-purple);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-16 &nbsp;1.00in — section top</span></div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Border Radius</p>
+        <div style="display:flex;gap:0.2in;align-items:flex-end;margin-bottom:0.2in;">
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:2px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">sm 2px</p></div>
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:4px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">md 4px</p></div>
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:8px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">lg 8px</p></div>
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:999px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">full</p></div>
+        </div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Borders</p>
+        <div style="display:flex;flex-direction:column;gap:0.08in;">
+          <div style="padding:0.06in 0.1in;border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-sm);font-size:var(--text-micro);color:var(--color-text-muted);font-family:monospace;">--border-subtle &nbsp; rgba(255,255,255,0.06)</div>
+          <div style="padding:0.06in 0.1in;border:1px solid rgba(255,255,255,0.10);border-radius:var(--radius-sm);font-size:var(--text-micro);color:var(--color-text-muted);font-family:monospace;">--border-default &nbsp;rgba(255,255,255,0.10)</div>
+          <div style="padding:0.06in 0.1in;border:1px solid rgba(255,255,255,0.20);border-radius:var(--radius-sm);font-size:var(--text-micro);color:var(--color-text-secondary);font-family:monospace;">--border-strong &nbsp; rgba(255,255,255,0.20)</div>
+          <div style="padding:0.06in 0.1in;border-left:3px solid #D7FF2F;background:rgba(215,255,47,0.04);font-size:var(--text-micro);color:var(--color-volt);font-family:monospace;">--border-volt &nbsp;&nbsp;&nbsp; 3px solid #D7FF2F</div>
+          <div style="padding:0.06in 0.1in;border-left:3px solid #7B61FF;background:rgba(123,97,255,0.04);font-size:var(--text-micro);color:var(--color-purple);font-family:monospace;">--border-purple &nbsp; 3px solid #7B61FF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">07</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 8: LAYOUT — GRIDS & DIVIDERS -->
+<div class="slide slide--dark" id="s8">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Layout</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">GRIDS &amp; DIVIDERS</h2>
+    <p style="font-size:var(--text-caption);color:var(--color-text-muted);margin-bottom:0.15in;">Max content width: <span style="color:var(--color-volt);font-family:monospace;">9.5in</span> &nbsp;·&nbsp; Pad X: <span style="color:var(--color-volt);font-family:monospace;">0.85in</span> &nbsp;·&nbsp; Pad Y: <span style="color:var(--color-volt);font-family:monospace;">0.75in</span> &nbsp;·&nbsp; Column gap: <span style="color:var(--color-volt);font-family:monospace;">0.35in</span></p>
+    <!-- Grid demos -->
+    <div style="margin-bottom:0.15in;">
+      <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.06in;">.grid-2 — 1fr 1fr</p>
+      <div class="grid-2" style="margin-top:0;">
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:0.15in;">
+      <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.06in;">.grid-3 — 1fr 1fr 1fr</p>
+      <div class="grid-3" style="margin-top:0;">
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:0.2in;">
+      <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.06in;">.grid-4 — 2×2 (1fr 1fr with 4 children)</p>
+      <div class="grid-4" style="margin-top:0;">
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+      </div>
+    </div>
+    <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.08in;">Dividers</p>
+    <div style="display:flex;flex-direction:column;gap:0.12in;">
+      <div><hr class="divider"><span style="font-size:var(--text-micro);color:var(--color-text-muted);font-family:monospace;">.divider — default</span></div>
+      <div><hr class="divider divider--volt"><span style="font-size:var(--text-micro);color:var(--color-volt);font-family:monospace;">.divider--volt</span></div>
+      <div><hr class="divider divider--purple"><span style="font-size:var(--text-micro);color:var(--color-purple);font-family:monospace;">.divider--purple</span></div>
+    </div>
+    <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-top:0.15in;margin-bottom:0.06in;">Accent Lines</p>
+    <div style="display:flex;gap:0.3in;align-items:center;">
+      <div><div class="accent-line"></div><span style="font-size:var(--text-micro);color:var(--color-text-muted);">.accent-line</span></div>
+      <div><div class="accent-line accent-line--long"></div><span style="font-size:var(--text-micro);color:var(--color-text-muted);">.accent-line--long</span></div>
+      <div><div class="accent-line accent-line--volt"></div><span style="font-size:var(--text-micro);color:var(--color-volt);">.accent-line--volt</span></div>
+      <div><div class="accent-line accent-line--purple"></div><span style="font-size:var(--text-micro);color:var(--color-purple);">.accent-line--purple</span></div>
+    </div>
+  </div>
+  <span class="slide__page">08</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 9: CONTENT BLOCKS — CALLOUTS & PULL QUOTES -->
+<div class="slide slide--accent" id="s9">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Content Blocks</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">CALLOUTS, PULL QUOTES &amp; HIGHLIGHTS</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.08in;">Callouts</p>
+        <div class="callout callout--tip">
+          <div class="callout__content">
+            <div class="callout__title">Tip</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;border-radius:2px;">.callout--tip</code> for action items and best practices.</div>
+          </div>
+        </div>
+        <div class="callout callout--note">
+          <div class="callout__content">
+            <div class="callout__title">Note</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;border-radius:2px;">.callout--note</code> for context or supplemental information.</div>
+          </div>
+        </div>
+        <div class="callout callout--warning">
+          <div class="callout__content">
+            <div class="callout__title">Warning</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;border-radius:2px;">.callout--warning</code> for contract red flags or compliance risks.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.08in;">Pull Quotes</p>
+        <div class="pull-quote">Your window of influence is finite. Build now.</div>
+        <div class="pull-quote pull-quote--volt" style="margin-top:0.12in;">You are the asset.</div>
+        <div class="pull-quote pull-quote--purple" style="margin-top:0.12in;">Structure over hype.</div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-top:0.2in;margin-bottom:0.08in;">Highlighted Text</p>
+        <p class="slide__body">
+          Athletes who understand their
+          <span class="text-highlight--volt">market value</span>
+          before entering the room close
+          <span class="text-highlight--purple">3× more deals</span>
+          than those who don't.
+        </p>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">09</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 10: CARDS — BASE, CONTENT, MODULE -->
+<div class="slide slide--dark" id="s10">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Cards</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">BASE · CONTENT · MODULE</h2>
+    <div class="grid-3" style="margin-top:0;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.card</p>
+        <div class="card">
+          <div class="card__number">01</div>
+          <div class="card__title">Brand Strategy</div>
+          <div class="card__body">Clarify your identity and build a marketable personal brand that attracts the right opportunities.</div>
+        </div>
+        <div class="card" style="margin-top:0.12in;">
+          <div class="card__number">02</div>
+          <div class="card__title">NIL Economics</div>
+          <div class="card__body">Understand how brands evaluate athletes and know your true market value before any negotiation.</div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.content-card</p>
+        <div class="content-card content-card--volt">
+          <div class="card__title">Volt Variant</div>
+          <div class="card__body">Top border signals primary emphasis. Use for featured content or first-in-sequence items.</div>
+        </div>
+        <div class="content-card content-card--purple" style="margin-top:0.12in;">
+          <div class="card__title">Purple Variant</div>
+          <div class="card__body">Use for supporting items or secondary callouts within a content-card grid.</div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.module-card</p>
+        <div class="module-card">
+          <div class="module-card__label">Module 05</div>
+          <div class="module-card__title">How NIL Actually Works</div>
+          <div class="module-card__desc">The real rules, the grey areas, and what your compliance office isn't telling you.</div>
+        </div>
+        <div class="module-card module-card--purple" style="margin-top:0.12in;">
+          <div class="module-card__label">Module 09</div>
+          <div class="module-card__title">Platform Strategy</div>
+          <div class="module-card__desc">Build where your audience lives. Not where everyone else tells you to.</div>
+        </div>
+        <div class="module-card module-card--white" style="margin-top:0.12in;">
+          <div class="module-card__label">Module 13</div>
+          <div class="module-card__title">Building a Media Kit</div>
+          <div class="module-card__desc">Your pitch deck for every brand conversation. Make them want to say yes before you ask.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">10</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 11: DATA DISPLAY — STAT, METRIC, BADGES -->
+<div class="slide slide--accent" id="s11">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Data Display</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">STATS · METRICS · BADGES</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.stat-card</p>
+        <div class="grid-3" style="margin-top:0;gap:0.12in;">
+          <div class="stat-card stat-card--volt">
+            <div class="stat-card__value stat-card__value--volt">84K</div>
+            <div class="stat-card__label">Followers</div>
+            <div class="stat-card__delta stat-card__delta--up">↑ 12%</div>
+          </div>
+          <div class="stat-card stat-card--purple">
+            <div class="stat-card__value stat-card__value--purple">4.7%</div>
+            <div class="stat-card__label">Eng. Rate</div>
+            <div class="stat-card__delta stat-card__delta--up">↑ 0.3%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">$18K</div>
+            <div class="stat-card__label">NIL Value</div>
+            <div class="stat-card__delta stat-card__delta--down">↓ 2%</div>
+          </div>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-top:0.2in;margin-bottom:0.08in;">.metric-block</p>
+        <div class="grid-3" style="margin-top:0;gap:0.15in;">
+          <div class="metric-block">
+            <div class="metric-block__value metric-block__value--volt">$2.4M</div>
+            <div class="metric-block__label">Total NIL Value</div>
+            <div class="metric-block__sublabel">Program cohort, 2025–26</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-block__value metric-block__value--purple">127</div>
+            <div class="metric-block__label">Deals Closed</div>
+            <div class="metric-block__sublabel">Across all athletes</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-block__value">94%</div>
+            <div class="metric-block__label">Retention Rate</div>
+            <div class="metric-block__sublabel">Year-over-year</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.1in;">.badge — variants</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.1in;margin-bottom:0.2in;">
+          <span class="badge badge--default">Default</span>
+          <span class="badge badge--volt">Volt</span>
+          <span class="badge badge--purple">Purple</span>
+          <span class="badge badge--success">Active</span>
+          <span class="badge badge--warning">Pending</span>
+          <span class="badge badge--danger">Expired</span>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.pillar-badge</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.1in;margin-bottom:0.2in;">
+          <span class="pillar-badge" style="margin-bottom:0;">Pillar 1 — Identity</span>
+          <span class="pillar-badge" style="margin-bottom:0;">Pillar 2 — Economics</span>
+          <span class="pillar-badge" style="margin-bottom:0;">Pillar 3 — Influence</span>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">Usage context for badges</p>
+        <div class="outcome-box">
+          <div class="outcome-box__label">When to use each</div>
+          <div class="outcome-box__text">
+            <strong style="color:var(--color-volt);">Volt</strong> — Status that requires action. <strong style="color:var(--color-purple);">Purple</strong> — Neutral category label. <strong style="color:var(--color-success);">Success/Warning/Danger</strong> — Data states only (tables, reports, dashboards).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">11</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 12: DATA DISPLAY — TABLES -->
+<div class="slide slide--dark" id="s12">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Data Display</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">TABLES</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.table — default</p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Followers</th>
+              <th>Eng. Rate</th>
+              <th>Est. Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table__highlight">Instagram</td>
+              <td>84,200</td>
+              <td>4.7%</td>
+              <td>$1,200/post</td>
+            </tr>
+            <tr>
+              <td class="table__highlight">TikTok</td>
+              <td>210,000</td>
+              <td>8.2%</td>
+              <td>$2,800/post</td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Twitter / X</td>
+              <td>31,400</td>
+              <td>1.9%</td>
+              <td>$400/post</td>
+            </tr>
+            <tr>
+              <td class="table__highlight">YouTube</td>
+              <td>12,800</td>
+              <td>6.1%</td>
+              <td>$900/video</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.table .table--dense — compact variant</p>
+        <table class="table table--dense">
+          <thead>
+            <tr>
+              <th>Deal Type</th>
+              <th>Avg Value</th>
+              <th>Duration</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table__highlight">Social Post</td>
+              <td>$800</td>
+              <td>One-time</td>
+              <td><span class="badge badge--success">Active</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Ambassador</td>
+              <td>$4,200/mo</td>
+              <td>6 months</td>
+              <td><span class="badge badge--success">Active</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Appearance</td>
+              <td>$2,500</td>
+              <td>One-time</td>
+              <td><span class="badge badge--warning">Pending</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Licensing</td>
+              <td>$1,800/mo</td>
+              <td>12 months</td>
+              <td><span class="badge badge--danger">Expired</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Equity Deal</td>
+              <td>$10K + 2%</td>
+              <td>3 years</td>
+              <td><span class="badge badge--volt">Review</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout--note" style="margin-top:0.15in;">
+          <div class="callout__content">
+            <div class="callout__title">Dense tables</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;">.table--dense</code> when displaying more than 6 rows or combining tables with other data blocks on one slide.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">12</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 13: MEDIA -->
+<div class="slide slide--accent" id="s13">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Media</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">IMAGES &amp; PLACEMENT</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">Aspect Ratios</p>
+        <div style="display:flex;gap:0.15in;align-items:flex-end;margin-bottom:0.15in;">
+          <div style="text-align:center;">
+            <div class="image-placeholder media--16-9" style="width:1.2in;height:auto;aspect-ratio:16/9;">16:9</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--16-9</p>
+          </div>
+          <div style="text-align:center;">
+            <div class="image-placeholder media--4-3" style="width:1in;height:auto;aspect-ratio:4/3;">4:3</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--4-3</p>
+          </div>
+          <div style="text-align:center;">
+            <div class="image-placeholder media--square" style="width:0.8in;height:0.8in;">1:1</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--square</p>
+          </div>
+          <div style="text-align:center;">
+            <div class="image-placeholder media--portrait" style="width:0.6in;height:auto;aspect-ratio:3/4;">3:4</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--portrait</p>
+          </div>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">With Caption</p>
+        <div class="media media--16-9" style="width:100%;">
+          <div class="image-placeholder" style="width:100%;height:1.2in;">Athlete Photo</div>
+        </div>
+        <p class="media__caption">Jalen Milroe — Off-field content, lifestyle shoot. Always prioritize presence over perfection.</p>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">Inline Placement (.media-inline)</p>
+        <div class="media-inline" style="margin-bottom:0.15in;">
+          <div class="media-inline__image">
+            <div class="image-placeholder" style="height:1.1in;">Image</div>
+          </div>
+          <div class="media-inline__content">
+            <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--color-volt);">Athlete Name</p>
+            <p class="slide__body" style="font-size:var(--text-body-sm);">Image left, text right. Use for athlete profiles, case studies, and narrative layouts.</p>
+          </div>
+        </div>
+        <div class="media-inline media-inline--right">
+          <div class="media-inline__image">
+            <div class="image-placeholder" style="height:1.1in;">Image</div>
+          </div>
+          <div class="media-inline__content">
+            <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--color-purple);">Alternate</p>
+            <p class="slide__body" style="font-size:var(--text-body-sm);">.media-inline--right flips the layout. Alternate direction across consecutive slides for visual rhythm.</p>
+          </div>
+        </div>
+        <div class="callout callout--tip" style="margin-top:0.12in;">
+          <div class="callout__content">
+            <div class="callout__title">Image Direction</div>
+            <div class="callout__body">Crop aggressively. Allow overlap with text. Mix lifestyle, studio, and documentary — never just action shots.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">13</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 14: VISUAL LANGUAGE — SCRIBBLES, GRAIN, GLOWS, LOGO, LIGHT BG -->
+<div class="slide slide--dark" id="s14">
+  <!-- Background scribbles -->
+  <svg class="scribble scribble--tr" width="2.2in" height="1.4in" style="color:rgba(215,255,47,0.15)">
+    <use href="#scribble-crown" width="240" height="80"/>
+  </svg>
+  <svg class="scribble scribble--bl" width="2.5in" height="0.6in" style="color:rgba(123,97,255,0.18)">
+    <use href="#scribble-wave" width="200" height="50"/>
+  </svg>
+  <svg class="scribble" style="top:1in;left:5in;color:rgba(255,255,255,0.06)" width="1in" height="1.8in">
+    <use href="#scribble-loops" width="80" height="200"/>
+  </svg>
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Visual Language</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">SCRIBBLES · GRAIN · GLOWS · LOGO · LIGHT BG</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+
+      <!-- Left column -->
+      <div style="display:flex;flex-direction:column;gap:0.15in;">
+
+        <!-- Scribble demo -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">Scribbles — decorative overlays, never structural</p>
+        <div style="background:var(--color-bg-surface);border:var(--border-subtle);border-radius:var(--radius-md);padding:0.2in;position:relative;overflow:hidden;height:0.9in;display:flex;align-items:center;gap:0.25in;">
+          <svg style="color:var(--color-volt);flex-shrink:0" width="1.2in" height="0.4in"><use href="#scribble-wave" width="200" height="50"/></svg>
+          <svg style="color:var(--color-purple);flex-shrink:0" width="0.5in" height="1in"><use href="#scribble-loops" width="80" height="200"/></svg>
+          <svg style="color:rgba(255,255,255,0.4);flex-shrink:0" width="1.4in" height="0.5in"><use href="#scribble-crown" width="240" height="80"/></svg>
+          <svg style="color:var(--color-volt);flex-shrink:0;opacity:0.6" width="1.4in" height="0.4in"><use href="#scribble-oval" width="300" height="100"/></svg>
+        </div>
+
+        <!-- Grain demo -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">Grain texture — image placeholders &amp; dark slides</p>
+        <div style="display:flex;gap:0.12in;">
+          <div class="image-placeholder--grain" style="width:1.4in;height:0.9in;">No grain</div>
+          <div class="image-placeholder--grain" style="width:1.4in;height:0.9in;"><div class="grain grain--medium"></div>Medium</div>
+          <div class="image-placeholder--grain" style="width:1.4in;height:0.9in;"><div class="grain grain--strong"></div>Strong</div>
+        </div>
+
+        <!-- Neon frames -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">Neon frames — .frame-volt · .frame-purple</p>
+        <div style="display:flex;gap:0.15in;">
+          <div class="frame-volt" style="flex:1;padding:0.12in 0.15in;">
+            <p style="font-size:var(--text-caption);color:var(--color-volt);font-weight:var(--weight-bold);">.frame-volt</p>
+            <p style="font-size:var(--text-micro);color:var(--color-text-tertiary);">Use for hero callouts</p>
+          </div>
+          <div class="frame-purple" style="flex:1;padding:0.12in 0.15in;">
+            <p style="font-size:var(--text-caption);color:var(--color-purple);font-weight:var(--weight-bold);">.frame-purple</p>
+            <p style="font-size:var(--text-micro);color:var(--color-text-tertiary);">Use for note callouts</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div style="display:flex;flex-direction:column;gap:0.15in;">
+
+        <!-- Logo variants -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">XOVR Logo — dark &amp; light contexts</p>
+        <div style="display:flex;gap:0.15in;align-items:stretch;">
+          <!-- Dark bg, white logo -->
+          <div style="flex:1;background:var(--color-bg-primary);border:var(--border-subtle);border-radius:var(--radius-md);padding:0.2in;display:flex;flex-direction:column;align-items:center;gap:0.1in;">
+            <svg style="width:0.5in;height:0.4in;fill:#FFFFFF;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <p style="font-family:var(--font-display);font-size:1rem;font-weight:900;letter-spacing:0.02em;color:#FFFFFF;">XOVR</p>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);">On dark</p>
+          </div>
+          <!-- Volt bg, black logo -->
+          <div style="flex:1;background:var(--color-volt);border-radius:var(--radius-md);padding:0.2in;display:flex;flex-direction:column;align-items:center;gap:0.1in;">
+            <svg style="width:0.5in;height:0.4in;fill:#000000;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <p style="font-family:var(--font-display);font-size:1rem;font-weight:900;letter-spacing:0.02em;color:#000;">XOVR</p>
+            <p style="font-size:var(--text-micro);color:rgba(0,0,0,0.5);">On volt</p>
+          </div>
+          <!-- White bg, black logo -->
+          <div style="flex:1;background:#FFFFFF;border-radius:var(--radius-md);padding:0.2in;display:flex;flex-direction:column;align-items:center;gap:0.1in;">
+            <svg style="width:0.5in;height:0.4in;fill:#0A0A0A;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <p style="font-family:var(--font-display);font-size:1rem;font-weight:900;letter-spacing:0.02em;color:#0A0A0A;">XOVR</p>
+            <p style="font-size:var(--text-micro);color:#888;">On light</p>
+          </div>
+        </div>
+
+        <!-- Light slide preview -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">.slide--light — white background variant</p>
+        <div style="background:#FFFFFF;border-radius:var(--radius-md);padding:0.2in 0.25in;border-top:4px solid var(--color-volt);position:relative;overflow:hidden;">
+          <svg style="position:absolute;top:0.08in;right:0.15in;color:rgba(215,255,47,0.35)" width="1in" height="0.5in">
+            <use href="#scribble-crown" width="240" height="80"/>
+          </svg>
+          <p style="font-size:var(--text-micro);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:#666;margin-bottom:0.05in;">Foundations</p>
+          <p style="font-family:var(--font-display);font-size:1.1rem;font-weight:900;color:#0A0A0A;text-transform:uppercase;line-height:1.1;margin-bottom:0.08in;">Light Slide Example</p>
+          <p style="font-size:var(--text-micro);color:#444;line-height:1.5;">Use white backgrounds for workshop pages, frameworks with many text elements, and content-heavy slides where dark contrast would be overwhelming.</p>
+          <div style="margin-top:0.1in;display:flex;align-items:center;gap:0.08in;opacity:0.35;">
+            <svg style="width:0.12in;height:0.10in;fill:#0A0A0A;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <span style="font-size:0.45rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#0A0A0A;">XOVR Athlete Collective</span>
+          </div>
+        </div>
+
+        <!-- Glow utility -->
+        <div style="display:flex;gap:0.12in;margin-top:0.04in;">
+          <div class="glow-volt" style="flex:1;background:var(--color-bg-surface);border-radius:var(--radius-md);padding:0.1in 0.15in;text-align:center;">
+            <p style="font-size:var(--text-micro);color:var(--color-volt);font-weight:var(--weight-bold);">.glow-volt</p>
+          </div>
+          <div class="glow-purple" style="flex:1;background:var(--color-bg-surface);border-radius:var(--radius-md);padding:0.1in 0.15in;text-align:center;">
+            <p style="font-size:var(--text-micro);color:var(--color-purple);font-weight:var(--weight-bold);">.glow-purple</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">14</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+</body>
+</html>
