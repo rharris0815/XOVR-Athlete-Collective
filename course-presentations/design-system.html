@@ -243,6 +243,123 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
 .media-inline__image   { flex:0 0 45%; }
 .media-inline__content { flex:1; display:flex; flex-direction:column; justify-content:center; }
 
+/* ══════════════════════════════════════════════════════════════
+   10. VISUAL LANGUAGE EXTENSIONS
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Light Slide Variant ── */
+.slide--light { background:#FFFFFF; color:#0A0A0A; }
+.slide--light .slide__eyebrow  { color:#666666; }
+.slide--light .slide__title    { color:#0A0A0A; }
+.slide--light .slide__subtitle { color:#333333; }
+.slide--light .slide__body     { color:#444444; }
+.slide--light .slide__brand, .slide--light .slide__page { color:#999999; }
+.slide--light .accent-line     { background:#0A0A0A; }
+.slide--light .divider         { background:rgba(0,0,0,0.12); }
+
+/* Light slide with volt strip at top */
+.slide--light-volt { background:#FFFFFF; color:#0A0A0A; border-top:4px solid var(--color-volt); }
+
+/* ── Grain Texture Overlay ── */
+.grain, .grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+.grain--medium { opacity: 0.07; }
+.grain--strong { opacity: 0.12; }
+
+/* Apply grain to these slide variants by default */
+.slide--dark::after, .slide--accent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+/* Ensure slide content stays above grain */
+.slide--dark > *, .slide--accent > * { position: relative; z-index: 1; }
+
+/* Image placeholder with grain */
+.image-placeholder--grain {
+  background: var(--color-bg-elevated);
+  border: 1px dashed #333;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-faint);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+.image-placeholder--grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* ── Scribble Decorations ── */
+.scribble {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+.scribble--tl { top: 0.3in;  left:  0.3in; }
+.scribble--tr { top: 0.3in;  right: 0.3in; }
+.scribble--bl { bottom: 0.6in; left:  0.3in; }
+.scribble--br { bottom: 0.6in; right: 0.3in; }
+.scribble--center { top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+/* ── Neon Glow Utilities ── */
+.glow-volt   { box-shadow: 0 0 18px rgba(215,255,47,0.35), 0 0 50px rgba(215,255,47,0.15); }
+.glow-purple { box-shadow: 0 0 18px rgba(123,97,255,0.35), 0 0 50px rgba(123,97,255,0.15); }
+
+/* ── Neon Frame (bordered container with glow) ── */
+.frame-volt {
+  border: 1px solid var(--color-volt);
+  box-shadow: 0 0 14px rgba(215,255,47,0.20), inset 0 0 14px rgba(215,255,47,0.04);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+.frame-purple {
+  border: 1px solid var(--color-purple);
+  box-shadow: 0 0 14px rgba(123,97,255,0.20), inset 0 0 14px rgba(123,97,255,0.04);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+/* ── Logo Brand Mark (bottom of slides) ── */
+.slide__brand--logo {
+  position: absolute;
+  bottom: var(--space-7);
+  left: var(--content-pad-x);
+  display: flex;
+  align-items: center;
+  gap: 0.08in;
+  opacity: 0.45;
+}
+.slide__brand--logo svg { width: 0.16in; height: 0.16in; fill: currentColor; }
+.slide__brand--logo span { font-size: var(--text-micro); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wider); text-transform: uppercase; }
+
+/* On light slides, invert logo */
+.slide--light .slide__brand--logo,
+.slide--light-volt .slide__brand--logo { color: #0A0A0A; opacity: 0.35; }
+
 @media print {
   body { background:var(--color-bg-canvas); }
   .slide { page-break-after:always; page-break-inside:avoid; }
@@ -252,9 +369,59 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
 </head>
 <body>
 
+<!-- ══ SVG DEFS: logos, scribble paths, filters ══ -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- XOVR X Mark (icon) -->
+    <symbol id="xovr-mark" viewBox="0 0 280 220">
+      <path d="M0,0 L108,0 L165,110 L108,220 L0,220 L57,110 Z"/>
+      <path d="M280,0 L172,0 L115,110 L172,220 L280,220 L223,110 Z"/>
+    </symbol>
+    <!-- XOVR Wordmark (icon + text approximation) -->
+    <symbol id="xovr-wordmark" viewBox="0 0 520 220">
+      <path d="M0,0 L88,0 L135,110 L88,220 L0,220 L47,110 Z"/>
+      <path d="M210,0 L122,0 L75,110 L122,220 L210,220 L163,110 Z"/>
+      <text x="230" y="175" font-family="'Bebas Neue','Impact',sans-serif" font-size="200" font-weight="900" letter-spacing="-4">OVR</text>
+    </symbol>
+    <!-- Scribble: wavy line (horizontal) -->
+    <symbol id="scribble-wave" viewBox="0 0 200 50" overflow="visible">
+      <path d="M0,25 C15,5 30,45 45,25 C60,5 75,45 90,25 C105,5 120,45 135,25 C150,5 165,45 180,25 C195,5 210,45 220,25"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Scribble: tall loops (vertical stack) -->
+    <symbol id="scribble-loops" viewBox="0 0 80 200" overflow="visible">
+      <path d="M40,10 C70,10 70,60 40,60 C10,60 10,110 40,110 C70,110 70,160 40,160 C10,160 10,200 40,200"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Scribble: crown / zigzag -->
+    <symbol id="scribble-crown" viewBox="0 0 240 80" overflow="visible">
+      <path d="M0,60 C20,10 35,10 55,60 C75,110 90,110 110,60 C130,10 145,10 165,60 C185,110 200,110 220,60 C235,20 245,20 255,40"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Scribble: oval loops -->
+    <symbol id="scribble-oval" viewBox="0 0 300 100" overflow="visible">
+      <path d="M30,50 C30,15 90,15 90,50 C90,85 150,85 150,50 C150,15 210,15 210,50 C210,85 270,85 270,50"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
 <!-- SLIDE 1: COVER -->
 <div class="slide slide--dark" id="s1">
+  <!-- Scribble decorations -->
+  <svg class="scribble scribble--tr" width="2in" height="1.5in" style="color:rgba(215,255,47,0.25)">
+    <use href="#scribble-crown" width="200" height="80"/>
+  </svg>
+  <svg class="scribble scribble--bl" width="1.2in" height="2in" style="color:rgba(123,97,255,0.2)">
+    <use href="#scribble-loops" width="80" height="200"/>
+  </svg>
+  <svg class="scribble" style="top:0.5in;right:2.5in;color:rgba(255,255,255,0.08)" width="2.5in" height="0.6in">
+    <use href="#scribble-wave" width="200" height="50"/>
+  </svg>
   <div class="slide__content slide__content--center">
+    <svg style="width:0.6in;height:0.5in;fill:var(--color-volt);margin:0 auto 0.2in;" viewBox="0 0 280 220">
+      <use href="#xovr-mark"/>
+    </svg>
     <div class="slide__eyebrow">XOVR Athlete Collective</div>
     <h1 class="slide__title slide__title--hero slide__title--volt">DESIGN<br>SYSTEM</h1>
     <p class="slide__subtitle" style="max-width:5in;margin:0.2in auto 0;text-align:center;">
@@ -262,7 +429,10 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </p>
     <p style="font-size:var(--text-caption);color:var(--color-text-muted);margin-top:0.15in;letter-spacing:var(--tracking-wider);text-transform:uppercase;">Version 2.0 &nbsp;·&nbsp; 2026</p>
   </div>
-  <span class="slide__brand">XOVR Athlete Collective</span>
+  <div class="slide__brand--logo">
+    <svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+    <span>XOVR Athlete Collective</span>
+  </div>
 </div>
 
 <!-- SLIDE 2: FOUNDATIONS — PRINCIPLES -->
@@ -290,7 +460,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">02</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 3: FOUNDATIONS — VOICE & TONE -->
@@ -335,7 +505,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">03</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 4: COLOR TOKENS — BACKGROUNDS & TEXT -->
@@ -399,7 +569,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">04</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 5: COLOR TOKENS — ACCENT & SEMANTIC -->
@@ -470,7 +640,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">05</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 6: TYPOGRAPHY SCALE -->
@@ -501,7 +671,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">06</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 7: SPACING & SHAPE -->
@@ -542,7 +712,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">07</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 8: LAYOUT — GRIDS & DIVIDERS -->
@@ -591,7 +761,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">08</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 9: CONTENT BLOCKS — CALLOUTS & PULL QUOTES -->
@@ -638,7 +808,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">09</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 10: CARDS — BASE, CONTENT, MODULE -->
@@ -692,7 +862,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">10</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 11: DATA DISPLAY — STAT, METRIC, BADGES -->
@@ -766,7 +936,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">11</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 12: DATA DISPLAY — TABLES -->
@@ -868,7 +1038,7 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">12</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 <!-- SLIDE 13: MEDIA -->
@@ -933,7 +1103,116 @@ body { font-family:var(--font-body); background:var(--color-bg-canvas); color:va
     </div>
   </div>
   <span class="slide__page">13</span>
-  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
+</div>
+
+<!-- SLIDE 14: VISUAL LANGUAGE — SCRIBBLES, GRAIN, GLOWS, LOGO, LIGHT BG -->
+<div class="slide slide--dark" id="s14">
+  <!-- Background scribbles -->
+  <svg class="scribble scribble--tr" width="2.2in" height="1.4in" style="color:rgba(215,255,47,0.15)">
+    <use href="#scribble-crown" width="240" height="80"/>
+  </svg>
+  <svg class="scribble scribble--bl" width="2.5in" height="0.6in" style="color:rgba(123,97,255,0.18)">
+    <use href="#scribble-wave" width="200" height="50"/>
+  </svg>
+  <svg class="scribble" style="top:1in;left:5in;color:rgba(255,255,255,0.06)" width="1in" height="1.8in">
+    <use href="#scribble-loops" width="80" height="200"/>
+  </svg>
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Visual Language</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">SCRIBBLES · GRAIN · GLOWS · LOGO · LIGHT BG</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+
+      <!-- Left column -->
+      <div style="display:flex;flex-direction:column;gap:0.15in;">
+
+        <!-- Scribble demo -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">Scribbles — decorative overlays, never structural</p>
+        <div style="background:var(--color-bg-surface);border:var(--border-subtle);border-radius:var(--radius-md);padding:0.2in;position:relative;overflow:hidden;height:0.9in;display:flex;align-items:center;gap:0.25in;">
+          <svg style="color:var(--color-volt);flex-shrink:0" width="1.2in" height="0.4in"><use href="#scribble-wave" width="200" height="50"/></svg>
+          <svg style="color:var(--color-purple);flex-shrink:0" width="0.5in" height="1in"><use href="#scribble-loops" width="80" height="200"/></svg>
+          <svg style="color:rgba(255,255,255,0.4);flex-shrink:0" width="1.4in" height="0.5in"><use href="#scribble-crown" width="240" height="80"/></svg>
+          <svg style="color:var(--color-volt);flex-shrink:0;opacity:0.6" width="1.4in" height="0.4in"><use href="#scribble-oval" width="300" height="100"/></svg>
+        </div>
+
+        <!-- Grain demo -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">Grain texture — image placeholders &amp; dark slides</p>
+        <div style="display:flex;gap:0.12in;">
+          <div class="image-placeholder--grain" style="width:1.4in;height:0.9in;">No grain</div>
+          <div class="image-placeholder--grain" style="width:1.4in;height:0.9in;"><div class="grain grain--medium"></div>Medium</div>
+          <div class="image-placeholder--grain" style="width:1.4in;height:0.9in;"><div class="grain grain--strong"></div>Strong</div>
+        </div>
+
+        <!-- Neon frames -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">Neon frames — .frame-volt · .frame-purple</p>
+        <div style="display:flex;gap:0.15in;">
+          <div class="frame-volt" style="flex:1;padding:0.12in 0.15in;">
+            <p style="font-size:var(--text-caption);color:var(--color-volt);font-weight:var(--weight-bold);">.frame-volt</p>
+            <p style="font-size:var(--text-micro);color:var(--color-text-tertiary);">Use for hero callouts</p>
+          </div>
+          <div class="frame-purple" style="flex:1;padding:0.12in 0.15in;">
+            <p style="font-size:var(--text-caption);color:var(--color-purple);font-weight:var(--weight-bold);">.frame-purple</p>
+            <p style="font-size:var(--text-micro);color:var(--color-text-tertiary);">Use for note callouts</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div style="display:flex;flex-direction:column;gap:0.15in;">
+
+        <!-- Logo variants -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">XOVR Logo — dark &amp; light contexts</p>
+        <div style="display:flex;gap:0.15in;align-items:stretch;">
+          <!-- Dark bg, white logo -->
+          <div style="flex:1;background:var(--color-bg-primary);border:var(--border-subtle);border-radius:var(--radius-md);padding:0.2in;display:flex;flex-direction:column;align-items:center;gap:0.1in;">
+            <svg style="width:0.5in;height:0.4in;fill:#FFFFFF;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <p style="font-family:var(--font-display);font-size:1rem;font-weight:900;letter-spacing:0.02em;color:#FFFFFF;">XOVR</p>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);">On dark</p>
+          </div>
+          <!-- Volt bg, black logo -->
+          <div style="flex:1;background:var(--color-volt);border-radius:var(--radius-md);padding:0.2in;display:flex;flex-direction:column;align-items:center;gap:0.1in;">
+            <svg style="width:0.5in;height:0.4in;fill:#000000;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <p style="font-family:var(--font-display);font-size:1rem;font-weight:900;letter-spacing:0.02em;color:#000;">XOVR</p>
+            <p style="font-size:var(--text-micro);color:rgba(0,0,0,0.5);">On volt</p>
+          </div>
+          <!-- White bg, black logo -->
+          <div style="flex:1;background:#FFFFFF;border-radius:var(--radius-md);padding:0.2in;display:flex;flex-direction:column;align-items:center;gap:0.1in;">
+            <svg style="width:0.5in;height:0.4in;fill:#0A0A0A;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <p style="font-family:var(--font-display);font-size:1rem;font-weight:900;letter-spacing:0.02em;color:#0A0A0A;">XOVR</p>
+            <p style="font-size:var(--text-micro);color:#888;">On light</p>
+          </div>
+        </div>
+
+        <!-- Light slide preview -->
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.04in;">.slide--light — white background variant</p>
+        <div style="background:#FFFFFF;border-radius:var(--radius-md);padding:0.2in 0.25in;border-top:4px solid var(--color-volt);position:relative;overflow:hidden;">
+          <svg style="position:absolute;top:0.08in;right:0.15in;color:rgba(215,255,47,0.35)" width="1in" height="0.5in">
+            <use href="#scribble-crown" width="240" height="80"/>
+          </svg>
+          <p style="font-size:var(--text-micro);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:#666;margin-bottom:0.05in;">Foundations</p>
+          <p style="font-family:var(--font-display);font-size:1.1rem;font-weight:900;color:#0A0A0A;text-transform:uppercase;line-height:1.1;margin-bottom:0.08in;">Light Slide Example</p>
+          <p style="font-size:var(--text-micro);color:#444;line-height:1.5;">Use white backgrounds for workshop pages, frameworks with many text elements, and content-heavy slides where dark contrast would be overwhelming.</p>
+          <div style="margin-top:0.1in;display:flex;align-items:center;gap:0.08in;opacity:0.35;">
+            <svg style="width:0.12in;height:0.10in;fill:#0A0A0A;" viewBox="0 0 280 220"><use href="#xovr-mark"/></svg>
+            <span style="font-size:0.45rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#0A0A0A;">XOVR Athlete Collective</span>
+          </div>
+        </div>
+
+        <!-- Glow utility -->
+        <div style="display:flex;gap:0.12in;margin-top:0.04in;">
+          <div class="glow-volt" style="flex:1;background:var(--color-bg-surface);border-radius:var(--radius-md);padding:0.1in 0.15in;text-align:center;">
+            <p style="font-size:var(--text-micro);color:var(--color-volt);font-weight:var(--weight-bold);">.glow-volt</p>
+          </div>
+          <div class="glow-purple" style="flex:1;background:var(--color-bg-surface);border-radius:var(--radius-md);padding:0.1in 0.15in;text-align:center;">
+            <p style="font-size:var(--text-micro);color:var(--color-purple);font-weight:var(--weight-bold);">.glow-purple</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">14</span>
+  <div class="slide__brand--logo"><svg viewBox="0 0 280 220"><use href="#xovr-mark"/></svg><span>XOVR Athlete Collective</span></div>
 </div>
 
 </body>
