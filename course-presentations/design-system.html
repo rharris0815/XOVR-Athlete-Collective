@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOVR Athlete Collective — Design System v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/xovr-deck.css">
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide slide--dark" id="s1">
+  <div class="slide__content slide__content--center">
+    <div class="slide__eyebrow">XOVR Athlete Collective</div>
+    <h1 class="slide__title slide__title--hero slide__title--volt">DESIGN<br>SYSTEM</h1>
+    <p class="slide__subtitle" style="max-width:5in;margin:0.2in auto 0;text-align:center;">
+      Visual language, tokens, and components for all XOVR content.
+    </p>
+    <p style="font-size:var(--text-caption);color:var(--color-text-muted);margin-top:0.15in;letter-spacing:var(--tracking-wider);text-transform:uppercase;">Version 2.0 &nbsp;·&nbsp; 2026</p>
+  </div>
+  <span class="slide__brand">XOVR Athlete Collective</span>
+</div>
+
+<!-- SLIDE 2: FOUNDATIONS — PRINCIPLES -->
+<div class="slide slide--dark" id="s2">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Foundations</div>
+    <h2 class="slide__title slide__title--purple">DESIGN PRINCIPLES</h2>
+    <div class="grid-2" style="margin-top:0.2in;">
+      <div class="content-card content-card--volt">
+        <div class="card__title">01 — Progression</div>
+        <div class="card__body">Every layout communicates movement: athlete → brand → business. Nothing is static. Use hierarchy, scale, and placement to imply momentum.</div>
+      </div>
+      <div class="content-card content-card--volt">
+        <div class="card__title">02 — Multiplicity</div>
+        <div class="card__body">Athletes are not one-dimensional. Design must hold complexity — sport, culture, business, and identity — without flattening any of it.</div>
+      </div>
+      <div class="content-card content-card--purple">
+        <div class="card__title">03 — Energy</div>
+        <div class="card__body">Even static layouts should feel in motion. Use dominant typography, intentional asymmetry, and accent color sparingly to create tension.</div>
+      </div>
+      <div class="content-card content-card--purple">
+        <div class="card__title">04 — Culture Over Corporate</div>
+        <div class="card__body">Avoid sterile grids and safe layouts. Lean into editorial boldness. The brand should feel like it belongs in a magazine and a boardroom simultaneously.</div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">02</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 3: FOUNDATIONS — VOICE & TONE -->
+<div class="slide slide--accent" id="s3">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Foundations</div>
+    <h2 class="slide__title slide__title--volt">VOICE &amp; TONE</h2>
+    <div class="grid-3" style="margin-top:0.2in;">
+      <div class="module-card module-card--white">
+        <div class="module-card__label">Direct</div>
+        <div class="module-card__title">Say it plain</div>
+        <div class="module-card__desc">No filler, no hedging. Athletes respect straight talk. Lead with the point. Cut everything that doesn't earn its space.</div>
+      </div>
+      <div class="module-card module-card--white">
+        <div class="module-card__label">Confident</div>
+        <div class="module-card__title">Own the room</div>
+        <div class="module-card__desc">Write like the smartest person in the conversation — not the loudest. Authority comes from clarity, not volume.</div>
+      </div>
+      <div class="module-card module-card--white">
+        <div class="module-card__label">Cultural</div>
+        <div class="module-card__title">Speak the language</div>
+        <div class="module-card__desc">XOVR sits at the intersection of sport and culture. Language should feel current, earned, and never forced. Avoid corporate jargon.</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:0.25in;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-volt);margin-bottom:0.08in;">Write this way</p>
+        <ul class="bullet-list bullet-list--volt" style="margin-top:0;">
+          <li>Build the business behind the athlete.</li>
+          <li>Know your value before the room does.</li>
+          <li>Your window of influence is finite. Use it.</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-danger);margin-bottom:0.08in;">Not this way</p>
+        <ul class="bullet-list" style="margin-top:0;">
+          <li style="color:var(--color-text-muted);">Leverage synergistic NIL opportunities.</li>
+          <li style="color:var(--color-text-muted);">Optimize your personal brand ecosystem.</li>
+          <li style="color:var(--color-text-muted);">Facilitate stakeholder alignment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">03</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 4: COLOR TOKENS — BACKGROUNDS & TEXT -->
+<div class="slide slide--dark" id="s4">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Color</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.2in;">BACKGROUNDS &amp; TEXT</h2>
+    <div class="grid-2">
+      <!-- Backgrounds -->
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Background</p>
+        <div style="display:flex;flex-direction:column;gap:0.08in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#000000;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-canvas &nbsp;&nbsp; #000000</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#0A0A0A;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-primary &nbsp;&nbsp;#0A0A0A</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#111111;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-secondary #111111</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#1A1A1A;border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-elevated &nbsp;#1A1A1A</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:rgba(255,255,255,0.04);border:var(--border-default);border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--color-bg-surface &nbsp;&nbsp;rgba(255,255,255,0.04)</span>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Text</p>
+        <div style="display:flex;flex-direction:column;gap:0.08in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#FFFFFF;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#FFFFFF;font-family:monospace;">--color-text-primary &nbsp;&nbsp; #FFFFFF</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#CCCCCC;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#CCCCCC;font-family:monospace;">--color-text-secondary #CCCCCC</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#888888;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#888888;font-family:monospace;">--color-text-tertiary  #888888</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#555555;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#555555;font-family:monospace;">--color-text-muted &nbsp;&nbsp;&nbsp; #555555</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.35in;height:0.25in;background:#444444;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:#444444;font-family:monospace;">--color-text-faint &nbsp;&nbsp;&nbsp; #444444</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">04</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 5: COLOR TOKENS — ACCENT & SEMANTIC -->
+<div class="slide slide--accent" id="s5">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Color</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.2in;">ACCENT &amp; SEMANTIC</h2>
+    <div class="grid-2">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Accent — one per composition</p>
+        <div style="display:flex;flex-direction:column;gap:0.1in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.9in;height:0.35in;background:#D7FF2F;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <div>
+              <p style="font-size:var(--text-caption);color:var(--color-text-primary);font-family:monospace;">--color-volt &nbsp; #D7FF2F</p>
+              <p style="font-size:var(--text-micro);color:var(--color-text-muted);">Primary accent — energy, CTAs, headlines</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.9in;height:0.35in;background:#7B61FF;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <div>
+              <p style="font-size:var(--text-caption);color:var(--color-text-primary);font-family:monospace;">--color-purple #7B61FF</p>
+              <p style="font-size:var(--text-micro);color:var(--color-text-muted);">Secondary accent — callouts, section markers</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.9in;height:0.35in;background:#00D4FF;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <div>
+              <p style="font-size:var(--text-caption);color:var(--color-text-primary);font-family:monospace;">--color-blue &nbsp; #00D4FF</p>
+              <p style="font-size:var(--text-micro);color:var(--color-text-muted);">Sparingly — tech/innovation contexts only</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout--tip" style="margin-top:0.15in;">
+          <div class="callout__content">
+            <div class="callout__title">Usage Rule</div>
+            <div class="callout__body">Black dominates (70–80%). One accent per composition. Never mix more than two accent colors in one frame.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.12in;">Semantic — charts &amp; callouts</p>
+        <div style="display:flex;flex-direction:column;gap:0.1in;">
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#22C55E;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-success);font-family:monospace;">--color-success #22C55E</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#F59E0B;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-warning);font-family:monospace;">--color-warning #F59E0B</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#EF4444;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-danger);font-family:monospace;">--color-danger &nbsp;#EF4444</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.15in;">
+            <div style="width:0.5in;height:0.3in;background:#3B82F6;border-radius:var(--radius-sm);flex-shrink:0;"></div>
+            <span style="font-size:var(--text-caption);color:var(--color-info);font-family:monospace;">--color-info &nbsp;&nbsp;#3B82F6</span>
+          </div>
+        </div>
+        <div class="callout callout--note" style="margin-top:0.15in;">
+          <div class="callout__content">
+            <div class="callout__title">Usage Rule</div>
+            <div class="callout__body">Semantic colors are reserved for data viz and callout variants only. Do not use as decorative accents.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">05</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 6: TYPOGRAPHY SCALE -->
+<div class="slide slide--dark" id="s6">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Typography</div>
+    <div class="grid-2" style="margin-top:0.1in;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Display — Tusker Grotesk / Bebas Neue</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-hero);font-weight:900;line-height:var(--leading-tight);text-transform:uppercase;letter-spacing:var(--tracking-tight);color:var(--color-volt);">Hero 3.6rem</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-display);font-weight:900;line-height:var(--leading-tight);text-transform:uppercase;letter-spacing:var(--tracking-tight);">Display 2.8rem</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-title);font-weight:900;line-height:var(--leading-snug);text-transform:uppercase;letter-spacing:var(--tracking-tight);">Title 2.4rem</p>
+        <p style="font-family:var(--font-display);font-size:var(--text-heading);font-weight:900;line-height:var(--leading-snug);text-transform:uppercase;letter-spacing:var(--tracking-tight);color:var(--color-text-secondary);">Heading 1.6rem</p>
+        <div style="margin-top:0.15in;padding-top:0.12in;border-top:var(--border-divider);">
+          <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wide);">ALL CAPS · TIGHT TRACKING · USE FOR IMPACT ONLY</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Body — Circular Std / Inter</p>
+        <p style="font-size:var(--text-subheading);font-weight:400;line-height:var(--leading-normal);color:var(--color-text-secondary);margin-bottom:0.1in;">Subheading 1.15rem — Section intros and callout leads. Use sparingly.</p>
+        <p style="font-size:var(--text-body-lg);line-height:var(--leading-relaxed);color:var(--color-text-secondary);margin-bottom:0.08in;">Body Large 0.9rem — For emphasis within body copy or introductory paragraphs.</p>
+        <p style="font-size:var(--text-body);line-height:var(--leading-relaxed);color:var(--color-text-secondary);margin-bottom:0.08in;">Body 0.85rem — Default body copy. This is the workhorse. Generous line-height keeps it readable at print scale.</p>
+        <p style="font-size:var(--text-body-sm);line-height:var(--leading-normal);color:var(--color-text-tertiary);margin-bottom:0.08in;">Body Small 0.75rem — Card body text, secondary descriptions.</p>
+        <p style="font-size:var(--text-caption);line-height:var(--leading-normal);color:var(--color-text-tertiary);margin-bottom:0.06in;">Caption 0.65rem — Labels, eyebrows, callout headers.</p>
+        <p style="font-size:var(--text-label);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);">LABEL 0.6REM — TABLE HEADERS, METADATA</p>
+        <p style="font-size:var(--text-micro);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-faint);margin-top:0.04in;">MICRO 0.55REM — BRAND MARK, LEGAL, FINE PRINT</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">06</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 7: SPACING & SHAPE -->
+<div class="slide slide--accent" id="s7">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Tokens — Spacing &amp; Shape</div>
+    <div class="grid-2" style="margin-top:0.1in;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Spacing Scale (inches)</p>
+        <div style="display:flex;flex-direction:column;gap:0.06in;">
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.05in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-1 &nbsp; 0.05in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.10in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-2 &nbsp; 0.10in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.20in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-4 &nbsp; 0.20in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.30in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-6 &nbsp; 0.30in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.50in;height:0.18in;background:var(--color-volt);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-8 &nbsp; 0.50in</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.75in;height:0.18in;background:var(--color-purple);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-12 &nbsp;0.75in — content pad Y</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:0.85in;height:0.18in;background:var(--color-purple);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-14 &nbsp;0.85in — content pad X</span></div>
+          <div style="display:flex;align-items:center;gap:0.12in;"><div style="width:1.00in;height:0.18in;background:var(--color-purple);border-radius:1px;"></div><span style="font-size:var(--text-caption);color:var(--color-text-secondary);font-family:monospace;">--space-16 &nbsp;1.00in — section top</span></div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Border Radius</p>
+        <div style="display:flex;gap:0.2in;align-items:flex-end;margin-bottom:0.2in;">
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:2px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">sm 2px</p></div>
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:4px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">md 4px</p></div>
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:8px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">lg 8px</p></div>
+          <div style="text-align:center;"><div style="width:0.4in;height:0.4in;background:var(--color-bg-surface-lg);border-radius:999px;"></div><p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.05in;">full</p></div>
+        </div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.1in;">Borders</p>
+        <div style="display:flex;flex-direction:column;gap:0.08in;">
+          <div style="padding:0.06in 0.1in;border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-sm);font-size:var(--text-micro);color:var(--color-text-muted);font-family:monospace;">--border-subtle &nbsp; rgba(255,255,255,0.06)</div>
+          <div style="padding:0.06in 0.1in;border:1px solid rgba(255,255,255,0.10);border-radius:var(--radius-sm);font-size:var(--text-micro);color:var(--color-text-muted);font-family:monospace;">--border-default &nbsp;rgba(255,255,255,0.10)</div>
+          <div style="padding:0.06in 0.1in;border:1px solid rgba(255,255,255,0.20);border-radius:var(--radius-sm);font-size:var(--text-micro);color:var(--color-text-secondary);font-family:monospace;">--border-strong &nbsp; rgba(255,255,255,0.20)</div>
+          <div style="padding:0.06in 0.1in;border-left:3px solid #D7FF2F;background:rgba(215,255,47,0.04);font-size:var(--text-micro);color:var(--color-volt);font-family:monospace;">--border-volt &nbsp;&nbsp;&nbsp; 3px solid #D7FF2F</div>
+          <div style="padding:0.06in 0.1in;border-left:3px solid #7B61FF;background:rgba(123,97,255,0.04);font-size:var(--text-micro);color:var(--color-purple);font-family:monospace;">--border-purple &nbsp; 3px solid #7B61FF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">07</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 8: LAYOUT — GRIDS & DIVIDERS -->
+<div class="slide slide--dark" id="s8">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Layout</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">GRIDS &amp; DIVIDERS</h2>
+    <p style="font-size:var(--text-caption);color:var(--color-text-muted);margin-bottom:0.15in;">Max content width: <span style="color:var(--color-volt);font-family:monospace;">9.5in</span> &nbsp;·&nbsp; Pad X: <span style="color:var(--color-volt);font-family:monospace;">0.85in</span> &nbsp;·&nbsp; Pad Y: <span style="color:var(--color-volt);font-family:monospace;">0.75in</span> &nbsp;·&nbsp; Column gap: <span style="color:var(--color-volt);font-family:monospace;">0.35in</span></p>
+    <!-- Grid demos -->
+    <div style="margin-bottom:0.15in;">
+      <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.06in;">.grid-2 — 1fr 1fr</p>
+      <div class="grid-2" style="margin-top:0;">
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:0.15in;">
+      <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.06in;">.grid-3 — 1fr 1fr 1fr</p>
+      <div class="grid-3" style="margin-top:0;">
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:0.2in;">
+      <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.06in;">.grid-4 — 2×2 (1fr 1fr with 4 children)</p>
+      <div class="grid-4" style="margin-top:0;">
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+        <div style="background:var(--color-bg-surface-lg);border-radius:var(--radius-sm);height:0.25in;"></div>
+      </div>
+    </div>
+    <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.08in;">Dividers</p>
+    <div style="display:flex;flex-direction:column;gap:0.12in;">
+      <div><hr class="divider"><span style="font-size:var(--text-micro);color:var(--color-text-muted);font-family:monospace;">.divider — default</span></div>
+      <div><hr class="divider divider--volt"><span style="font-size:var(--text-micro);color:var(--color-volt);font-family:monospace;">.divider--volt</span></div>
+      <div><hr class="divider divider--purple"><span style="font-size:var(--text-micro);color:var(--color-purple);font-family:monospace;">.divider--purple</span></div>
+    </div>
+    <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-top:0.15in;margin-bottom:0.06in;">Accent Lines</p>
+    <div style="display:flex;gap:0.3in;align-items:center;">
+      <div><div class="accent-line"></div><span style="font-size:var(--text-micro);color:var(--color-text-muted);">.accent-line</span></div>
+      <div><div class="accent-line accent-line--long"></div><span style="font-size:var(--text-micro);color:var(--color-text-muted);">.accent-line--long</span></div>
+      <div><div class="accent-line accent-line--volt"></div><span style="font-size:var(--text-micro);color:var(--color-volt);">.accent-line--volt</span></div>
+      <div><div class="accent-line accent-line--purple"></div><span style="font-size:var(--text-micro);color:var(--color-purple);">.accent-line--purple</span></div>
+    </div>
+  </div>
+  <span class="slide__page">08</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 9: CONTENT BLOCKS — CALLOUTS & PULL QUOTES -->
+<div class="slide slide--accent" id="s9">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Content Blocks</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">CALLOUTS, PULL QUOTES &amp; HIGHLIGHTS</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.08in;">Callouts</p>
+        <div class="callout callout--tip">
+          <div class="callout__content">
+            <div class="callout__title">Tip</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;border-radius:2px;">.callout--tip</code> for action items and best practices.</div>
+          </div>
+        </div>
+        <div class="callout callout--note">
+          <div class="callout__content">
+            <div class="callout__title">Note</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;border-radius:2px;">.callout--note</code> for context or supplemental information.</div>
+          </div>
+        </div>
+        <div class="callout callout--warning">
+          <div class="callout__content">
+            <div class="callout__title">Warning</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;border-radius:2px;">.callout--warning</code> for contract red flags or compliance risks.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:0.08in;">Pull Quotes</p>
+        <div class="pull-quote">Your window of influence is finite. Build now.</div>
+        <div class="pull-quote pull-quote--volt" style="margin-top:0.12in;">You are the asset.</div>
+        <div class="pull-quote pull-quote--purple" style="margin-top:0.12in;">Structure over hype.</div>
+        <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-text-muted);margin-top:0.2in;margin-bottom:0.08in;">Highlighted Text</p>
+        <p class="slide__body">
+          Athletes who understand their
+          <span class="text-highlight--volt">market value</span>
+          before entering the room close
+          <span class="text-highlight--purple">3× more deals</span>
+          than those who don't.
+        </p>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">09</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 10: CARDS — BASE, CONTENT, MODULE -->
+<div class="slide slide--dark" id="s10">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Cards</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">BASE · CONTENT · MODULE</h2>
+    <div class="grid-3" style="margin-top:0;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.card</p>
+        <div class="card">
+          <div class="card__number">01</div>
+          <div class="card__title">Brand Strategy</div>
+          <div class="card__body">Clarify your identity and build a marketable personal brand that attracts the right opportunities.</div>
+        </div>
+        <div class="card" style="margin-top:0.12in;">
+          <div class="card__number">02</div>
+          <div class="card__title">NIL Economics</div>
+          <div class="card__body">Understand how brands evaluate athletes and know your true market value before any negotiation.</div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.content-card</p>
+        <div class="content-card content-card--volt">
+          <div class="card__title">Volt Variant</div>
+          <div class="card__body">Top border signals primary emphasis. Use for featured content or first-in-sequence items.</div>
+        </div>
+        <div class="content-card content-card--purple" style="margin-top:0.12in;">
+          <div class="card__title">Purple Variant</div>
+          <div class="card__body">Use for supporting items or secondary callouts within a content-card grid.</div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.module-card</p>
+        <div class="module-card">
+          <div class="module-card__label">Module 05</div>
+          <div class="module-card__title">How NIL Actually Works</div>
+          <div class="module-card__desc">The real rules, the grey areas, and what your compliance office isn't telling you.</div>
+        </div>
+        <div class="module-card module-card--purple" style="margin-top:0.12in;">
+          <div class="module-card__label">Module 09</div>
+          <div class="module-card__title">Platform Strategy</div>
+          <div class="module-card__desc">Build where your audience lives. Not where everyone else tells you to.</div>
+        </div>
+        <div class="module-card module-card--white" style="margin-top:0.12in;">
+          <div class="module-card__label">Module 13</div>
+          <div class="module-card__title">Building a Media Kit</div>
+          <div class="module-card__desc">Your pitch deck for every brand conversation. Make them want to say yes before you ask.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">10</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 11: DATA DISPLAY — STAT, METRIC, BADGES -->
+<div class="slide slide--accent" id="s11">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Data Display</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">STATS · METRICS · BADGES</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.stat-card</p>
+        <div class="grid-3" style="margin-top:0;gap:0.12in;">
+          <div class="stat-card stat-card--volt">
+            <div class="stat-card__value stat-card__value--volt">84K</div>
+            <div class="stat-card__label">Followers</div>
+            <div class="stat-card__delta stat-card__delta--up">↑ 12%</div>
+          </div>
+          <div class="stat-card stat-card--purple">
+            <div class="stat-card__value stat-card__value--purple">4.7%</div>
+            <div class="stat-card__label">Eng. Rate</div>
+            <div class="stat-card__delta stat-card__delta--up">↑ 0.3%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">$18K</div>
+            <div class="stat-card__label">NIL Value</div>
+            <div class="stat-card__delta stat-card__delta--down">↓ 2%</div>
+          </div>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-top:0.2in;margin-bottom:0.08in;">.metric-block</p>
+        <div class="grid-3" style="margin-top:0;gap:0.15in;">
+          <div class="metric-block">
+            <div class="metric-block__value metric-block__value--volt">$2.4M</div>
+            <div class="metric-block__label">Total NIL Value</div>
+            <div class="metric-block__sublabel">Program cohort, 2025–26</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-block__value metric-block__value--purple">127</div>
+            <div class="metric-block__label">Deals Closed</div>
+            <div class="metric-block__sublabel">Across all athletes</div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-block__value">94%</div>
+            <div class="metric-block__label">Retention Rate</div>
+            <div class="metric-block__sublabel">Year-over-year</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.1in;">.badge — variants</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.1in;margin-bottom:0.2in;">
+          <span class="badge badge--default">Default</span>
+          <span class="badge badge--volt">Volt</span>
+          <span class="badge badge--purple">Purple</span>
+          <span class="badge badge--success">Active</span>
+          <span class="badge badge--warning">Pending</span>
+          <span class="badge badge--danger">Expired</span>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.pillar-badge</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.1in;margin-bottom:0.2in;">
+          <span class="pillar-badge" style="margin-bottom:0;">Pillar 1 — Identity</span>
+          <span class="pillar-badge" style="margin-bottom:0;">Pillar 2 — Economics</span>
+          <span class="pillar-badge" style="margin-bottom:0;">Pillar 3 — Influence</span>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">Usage context for badges</p>
+        <div class="outcome-box">
+          <div class="outcome-box__label">When to use each</div>
+          <div class="outcome-box__text">
+            <strong style="color:var(--color-volt);">Volt</strong> — Status that requires action. <strong style="color:var(--color-purple);">Purple</strong> — Neutral category label. <strong style="color:var(--color-success);">Success/Warning/Danger</strong> — Data states only (tables, reports, dashboards).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">11</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 12: DATA DISPLAY — TABLES -->
+<div class="slide slide--dark" id="s12">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Data Display</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">TABLES</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.table — default</p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Followers</th>
+              <th>Eng. Rate</th>
+              <th>Est. Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table__highlight">Instagram</td>
+              <td>84,200</td>
+              <td>4.7%</td>
+              <td>$1,200/post</td>
+            </tr>
+            <tr>
+              <td class="table__highlight">TikTok</td>
+              <td>210,000</td>
+              <td>8.2%</td>
+              <td>$2,800/post</td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Twitter / X</td>
+              <td>31,400</td>
+              <td>1.9%</td>
+              <td>$400/post</td>
+            </tr>
+            <tr>
+              <td class="table__highlight">YouTube</td>
+              <td>12,800</td>
+              <td>6.1%</td>
+              <td>$900/video</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">.table .table--dense — compact variant</p>
+        <table class="table table--dense">
+          <thead>
+            <tr>
+              <th>Deal Type</th>
+              <th>Avg Value</th>
+              <th>Duration</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table__highlight">Social Post</td>
+              <td>$800</td>
+              <td>One-time</td>
+              <td><span class="badge badge--success">Active</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Ambassador</td>
+              <td>$4,200/mo</td>
+              <td>6 months</td>
+              <td><span class="badge badge--success">Active</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Appearance</td>
+              <td>$2,500</td>
+              <td>One-time</td>
+              <td><span class="badge badge--warning">Pending</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Licensing</td>
+              <td>$1,800/mo</td>
+              <td>12 months</td>
+              <td><span class="badge badge--danger">Expired</span></td>
+            </tr>
+            <tr>
+              <td class="table__highlight">Equity Deal</td>
+              <td>$10K + 2%</td>
+              <td>3 years</td>
+              <td><span class="badge badge--volt">Review</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout--note" style="margin-top:0.15in;">
+          <div class="callout__content">
+            <div class="callout__title">Dense tables</div>
+            <div class="callout__body">Use <code style="font-family:monospace;font-size:var(--text-micro);background:rgba(255,255,255,0.08);padding:0 0.04in;">.table--dense</code> when displaying more than 6 rows or combining tables with other data blocks on one slide.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">12</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+<!-- SLIDE 13: MEDIA -->
+<div class="slide slide--accent" id="s13">
+  <div class="slide__content slide__content--top">
+    <div class="slide__eyebrow">Media</div>
+    <h2 class="slide__title" style="font-size:var(--text-heading);margin-bottom:0.15in;">IMAGES &amp; PLACEMENT</h2>
+    <div class="grid-2" style="margin-top:0;align-items:start;">
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">Aspect Ratios</p>
+        <div style="display:flex;gap:0.15in;align-items:flex-end;margin-bottom:0.15in;">
+          <div style="text-align:center;">
+            <div class="image-placeholder media--16-9" style="width:1.2in;height:auto;aspect-ratio:16/9;">16:9</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--16-9</p>
+          </div>
+          <div style="text-align:center;">
+            <div class="image-placeholder media--4-3" style="width:1in;height:auto;aspect-ratio:4/3;">4:3</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--4-3</p>
+          </div>
+          <div style="text-align:center;">
+            <div class="image-placeholder media--square" style="width:0.8in;height:0.8in;">1:1</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--square</p>
+          </div>
+          <div style="text-align:center;">
+            <div class="image-placeholder media--portrait" style="width:0.6in;height:auto;aspect-ratio:3/4;">3:4</div>
+            <p style="font-size:var(--text-micro);color:var(--color-text-muted);margin-top:0.04in;">.media--portrait</p>
+          </div>
+        </div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">With Caption</p>
+        <div class="media media--16-9" style="width:100%;">
+          <div class="image-placeholder" style="width:100%;height:1.2in;">Athlete Photo</div>
+        </div>
+        <p class="media__caption">Jalen Milroe — Off-field content, lifestyle shoot. Always prioritize presence over perfection.</p>
+      </div>
+      <div>
+        <p style="font-size:var(--text-micro);color:var(--color-text-muted);letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:0.08in;">Inline Placement (.media-inline)</p>
+        <div class="media-inline" style="margin-bottom:0.15in;">
+          <div class="media-inline__image">
+            <div class="image-placeholder" style="height:1.1in;">Image</div>
+          </div>
+          <div class="media-inline__content">
+            <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--color-volt);">Athlete Name</p>
+            <p class="slide__body" style="font-size:var(--text-body-sm);">Image left, text right. Use for athlete profiles, case studies, and narrative layouts.</p>
+          </div>
+        </div>
+        <div class="media-inline media-inline--right">
+          <div class="media-inline__image">
+            <div class="image-placeholder" style="height:1.1in;">Image</div>
+          </div>
+          <div class="media-inline__content">
+            <p style="font-size:var(--text-caption);font-weight:var(--weight-bold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--color-purple);">Alternate</p>
+            <p class="slide__body" style="font-size:var(--text-body-sm);">.media-inline--right flips the layout. Alternate direction across consecutive slides for visual rhythm.</p>
+          </div>
+        </div>
+        <div class="callout callout--tip" style="margin-top:0.12in;">
+          <div class="callout__content">
+            <div class="callout__title">Image Direction</div>
+            <div class="callout__body">Crop aggressively. Allow overlap with text. Mix lifestyle, studio, and documentary — never just action shots.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide__page">13</span>
+  <span class="slide__brand">XOVR Athlete Collective — Design System</span>
+</div>
+
+</body>
+</html>
